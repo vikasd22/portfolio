@@ -90,36 +90,48 @@ function Sockets({ fg, accent }: { fg: string; accent: string }) {
 }
 
 function Graph({ fg, accent }: { fg: string; accent: string }) {
-  const r = rng(23);
-  const hubs = [
-    [210, 210],
-    [560, 170],
-    [300, 430],
-    [610, 420],
-  ];
-  const devices = Array.from({ length: 36 }, (_, i) => {
-    const h = hubs[i % 4];
-    const a = r() * Math.PI * 2;
-    const d = 50 + r() * 75;
-    return { x: q(h[0] + Math.cos(a) * d), y: q(h[1] + Math.sin(a) * d), h, k: i % 3 };
-  });
+  // many devices (left) resolve into a few people (right); one person's links highlighted
+  const owner = [0, 1, 0, 2, 1, 3, 0, 2, 1, 3, 2, 0, 3, 1, 2, 0, 3, 2, 1, 0, 2, 3, 1, 2];
+  const people = [195, 275, 355, 435];
+  const hi = 1;
+  const dy = 330 / (owner.length - 1);
   return (
     <g>
-      {devices.map((d, i) => (
-        <line key={`l${i}`} x1={d.h[0]} y1={d.h[1]} x2={d.x} y2={d.y} stroke={fg} strokeWidth={1.2} opacity={0.5} />
-      ))}
-      {devices.map((d, i) =>
-        d.k === 0 ? (
-          <circle key={i} cx={d.x} cy={d.y} r={6} fill={fg} />
-        ) : d.k === 1 ? (
-          <rect key={i} x={d.x - 6} y={d.y - 6} width={12} height={12} fill={fg} />
+      {owner.map((o, i) => {
+        const y = q(145 + i * dy);
+        return (
+          <path
+            key={`l${i}`}
+            d={`M170 ${y} C410 ${y} 400 ${people[o]} 610 ${people[o]}`}
+            fill="none"
+            stroke={o === hi ? accent : fg}
+            strokeWidth={o === hi ? 2 : 1.1}
+            opacity={o === hi ? 1 : 0.32}
+          />
+        );
+      })}
+      {owner.map((o, i) => {
+        const y = q(145 + i * dy);
+        const c = o === hi ? accent : fg;
+        return i % 3 === 0 ? (
+          <circle key={i} cx={156} cy={y} r={5.5} fill={c} />
+        ) : i % 3 === 1 ? (
+          <rect key={i} x={150.5} y={q(y - 5.5)} width={11} height={11} fill={c} />
         ) : (
-          <path key={i} d={`M${d.x} ${d.y - 7} L${d.x + 7} ${d.y + 6} L${d.x - 7} ${d.y + 6} Z`} fill={fg} />
-        ),
-      )}
-      {hubs.map(([x, y], i) => (
-        <circle key={`h${i}`} cx={x} cy={y} r={18} fill={accent} />
+          <path key={i} d={`M156 ${q(y - 6.5)} L162.5 ${q(y + 5.5)} L149.5 ${q(y + 5.5)} Z`} fill={c} />
+        );
+      })}
+      {people.map((y, i) => (
+        <g key={`p${i}`}>
+          <circle cx={636} cy={y} r={26} fill={i === hi ? accent : "none"} stroke={i === hi ? accent : fg} strokeWidth={2} />
+          <circle cx={636} cy={y - 6} r={7} fill={i === hi ? "#cfe6d6" : fg} />
+          <path d={`M623 ${y + 13} Q636 ${y - 2} 649 ${y + 13}`} fill="none" stroke={i === hi ? "#cfe6d6" : fg} strokeWidth={4} strokeLinecap="round" />
+        </g>
       ))}
+      <g fontFamily="inherit" fontSize={18} fill={fg} opacity={0.6}>
+        <text x={150} y={122}>24 devices</text>
+        <text x={662} y={122} textAnchor="end">4 people</text>
+      </g>
     </g>
   );
 }
@@ -205,59 +217,145 @@ function Helix({ fg, accent }: { fg: string; accent: string }) {
   );
 }
 
-/* A three-octave keyboard along the bottom; `lit` maps white-key index to a fill. */
+/* A solid three-octave keyboard. `lit` maps white-key index to a fill. */
 const KX = 60;
 const KW = 680 / 21;
-const KY = 430;
-function Keyboard({ fg, lit = {} }: { fg: string; lit?: Record<number, string> }) {
+const BLACK = [0, 1, 3, 4, 5];
+function SolidKeyboard({ y, h, white, black, gap, lit = {} }: { y: number; h: number; white: string; black: string; gap: string; lit?: Record<number, string> }) {
   return (
     <g>
       {Array.from({ length: 21 }, (_, i) => (
-        <rect key={i} x={q(KX + i * KW)} y={KY} width={q(KW)} height={140} fill={lit[i] ?? "none"} stroke={fg} strokeWidth={1.5} />
+        <rect key={i} x={q(KX + i * KW)} y={y} width={q(KW)} height={h} rx={3} fill={lit[i] ?? white} stroke={gap} strokeWidth={3} />
       ))}
-      {Array.from({ length: 21 }, (_, i) =>
-        [0, 1, 3, 4, 5].includes(i % 7) && i < 20 ? (
-          <rect key={`b${i}`} x={q(KX + (i + 1) * KW - KW * 0.3)} y={KY} width={q(KW * 0.6)} height={86} fill={fg} />
-        ) : null,
+      {Array.from({ length: 20 }, (_, i) =>
+        BLACK.includes(i % 7) ? <rect key={`b${i}`} x={q(KX + (i + 1) * KW - KW * 0.3)} y={y} width={q(KW * 0.6)} height={q(h * 0.6)} rx={2} fill={black} /> : null,
       )}
     </g>
   );
 }
 
-function Duet({ fg, accent }: { fg: string; accent: string }) {
-  // the player's melody, and the same shape answered a beat later, a fifth up
-  const melody = [2, 4, 5, 4, 7, 6, 4, 2];
-  const step = 44;
-  const bar = (k: number, i: number, fill: string, key: string) => (
-    <rect key={key} x={q(KX + k * KW + 5)} y={q(KY - 18 - (i + 1) * step)} width={q(KW - 10)} height={step - 10} rx={4} fill={fill} />
-  );
+const keyX = (k: number) => q(KX + k * KW + KW / 2);
+
+function Duet() {
+  // Piano LED Visualizer: a score above, the LED strip lighting the player's note (white) and the AI's answer (red)
+  const bg = "#1f4a38";
+  const light = "#ecebe6";
+  const red = "#e5482b";
+  const staffTop = 120;
+  const sp = 22;
+  const melody = [0, 2, 3, 2, 4, 3, 1, 0];
+  const noteY = (step: number) => staffTop + 4 * sp - step * (sp / 2);
+  const playerKey = 7;
+  const aiKey = 11;
   return (
     <g>
-      {melody.map((k, i) => bar(k, i, fg, `p${i}`))}
-      {melody.map((k, i) => bar(k + 4, i + 1, accent, `a${i}`))}
-      <Keyboard fg={fg} lit={{ [melody[0]]: fg, [melody[0] + 4]: accent }} />
+      <defs>
+        <radialGradient id="duet-w">
+          <stop offset="0" stopColor={light} stopOpacity={0.9} />
+          <stop offset="1" stopColor={light} stopOpacity={0} />
+        </radialGradient>
+        <linearGradient id="duet-beam-w" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor={light} stopOpacity={0.7} />
+          <stop offset="1" stopColor={light} stopOpacity={0} />
+        </linearGradient>
+        <linearGradient id="duet-beam-r" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor={red} stopOpacity={0.8} />
+          <stop offset="1" stopColor={red} stopOpacity={0} />
+        </linearGradient>
+        <radialGradient id="duet-r">
+          <stop offset="0" stopColor={red} stopOpacity={0.95} />
+          <stop offset="1" stopColor={red} stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {/* the score */}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <line key={`s${i}`} x1={80} x2={720} y1={staffTop + i * sp} y2={staffTop + i * sp} stroke="#cfe6d6" strokeWidth={1.5} opacity={0.5} />
+      ))}
+      {[80, 400, 720].map((x) => (
+        <line key={`bar${x}`} x1={x} x2={x} y1={staffTop} y2={staffTop + 4 * sp} stroke="#cfe6d6" strokeWidth={1.3} opacity={0.55} />
+      ))}
+      {melody.map((st, i) => {
+        const x = 112 + i * 80;
+        const y = noteY(st);
+        const ay = noteY(st + 4);
+        return (
+          <g key={`n${i}`}>
+            <ellipse cx={x} cy={y} rx={12} ry={8.5} transform={`rotate(-20 ${x} ${y})`} fill={light} />
+            <line x1={x + 10.5} x2={x + 10.5} y1={y - 3} y2={y - 54} stroke={light} strokeWidth={2.4} />
+            {i < melody.length - 1 && (
+              <g>
+                <ellipse cx={x + 40} cy={ay} rx={12} ry={8.5} transform={`rotate(-20 ${x + 40} ${ay})`} fill={red} />
+                <line x1={x + 29.5} x2={x + 29.5} y1={ay + 3} y2={ay + 54} stroke={red} strokeWidth={2.4} />
+              </g>
+            )}
+          </g>
+        );
+      })}
+      {/* the LED strip */}
+      <rect x={KX} y={262} width={680} height={14} rx={7} fill="#0f2a1f" />
+      <rect x={q(KX + playerKey * KW + 3)} y={276} width={q(KW - 6)} height={24} fill="url(#duet-beam-w)" />
+      <rect x={q(KX + aiKey * KW + 3)} y={276} width={q(KW - 6)} height={24} fill="url(#duet-beam-r)" />
+      {Array.from({ length: 42 }, (_, i) => (
+        <circle key={`led${i}`} cx={q(KX + 8 + i * (664 / 41))} cy={269} r={2.6} fill="#cfe6d6" opacity={0.25} />
+      ))}
+      <circle cx={keyX(playerKey)} cy={269} r={46} fill="url(#duet-w)" />
+      <circle cx={keyX(aiKey)} cy={269} r={46} fill="url(#duet-r)" />
+      <circle cx={keyX(playerKey)} cy={269} r={5} fill={light} />
+      <circle cx={keyX(aiKey)} cy={269} r={5} fill={red} />
+      <SolidKeyboard y={300} h={190} white="#9fbfab" black="#0f2a1f" gap={bg} lit={{ [playerKey]: "#ffffff", [aiKey]: red }} />
     </g>
   );
 }
 
 function Keys({ fg, accent }: { fg: string; accent: string }) {
+  // Keyglow: glass notes falling onto the keys, light fanning up where they land
+  const KY = 392;
+  const notes = [
+    { k: 1, y: 30, h: 110 }, { k: 3, y: 10, h: 70 }, { k: 5, y: 150, h: 90 }, { k: 7, y: 20, h: 60 },
+    { k: 10, y: 10, h: 150 }, { k: 12, y: 200, h: 70 }, { k: 14, y: 40, h: 100 }, { k: 17, y: 130, h: 120 }, { k: 19, y: 10, h: 80 },
+  ];
+  const hits = [
+    { k: 4, y: 250, h: KY - 256 }, { k: 9, y: 210, h: KY - 216 }, { k: 15, y: 280, h: KY - 286 },
+  ];
   const r = rng(5);
-  const notes = Array.from({ length: 14 }, () => ({ k: Math.floor(r() * 20), y: q(40 + r() * 300), h: q(40 + r() * 120) }));
-  const sparks = Array.from({ length: 70 }, () => ({ x: q(KX + r() * 680), y: q(KY - 6 - Math.pow(r(), 2) * 90), s: q(1 + r() * 2.6) }));
-  const hit = [3, 9, 15];
+  const sparks = Array.from({ length: 46 }, () => {
+    const hk = hits[Math.floor(r() * hits.length)].k;
+    return { x: q(keyX(hk) + (r() - 0.5) * 90), y: q(KY - 10 - Math.pow(r(), 1.6) * 120), s: q(0.8 + r() * 2.2), o: q(0.35 + r() * 0.6) };
+  });
   return (
     <g>
+      <defs>
+        <linearGradient id="keys-glass" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor={fg} stopOpacity={0.02} />
+          <stop offset="1" stopColor={fg} stopOpacity={0.22} />
+        </linearGradient>
+        <linearGradient id="keys-hot" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor={accent} stopOpacity={0.15} />
+          <stop offset="1" stopColor={accent} stopOpacity={1} />
+        </linearGradient>
+        <linearGradient id="keys-fan" x1="0" x2="0" y1="1" y2="0">
+          <stop offset="0" stopColor={accent} stopOpacity={0.45} />
+          <stop offset="1" stopColor={accent} stopOpacity={0} />
+        </linearGradient>
+        <filter id="keys-blur" x="-20%" y="-200%" width="140%" height="500%">
+          <feGaussianBlur stdDeviation="6" />
+        </filter>
+      </defs>
+      {hits.map((n) => (
+        <path key={`f${n.k}`} d={`M${q(keyX(n.k) - 22)} ${KY - 4} L${q(keyX(n.k) + 22)} ${KY - 4} L${q(keyX(n.k) + 70)} ${KY - 190} L${q(keyX(n.k) - 70)} ${KY - 190} Z`} fill="url(#keys-fan)" />
+      ))}
       {notes.map((n, i) => (
-        <rect key={i} x={q(KX + n.k * KW + 4)} y={n.y} width={q(KW - 8)} height={n.h} rx={6} fill="none" stroke={fg} strokeWidth={2} opacity={0.75} />
+        <rect key={i} x={q(KX + n.k * KW + 4)} y={n.y} width={q(KW - 8)} height={n.h} rx={7} fill="url(#keys-glass)" stroke={fg} strokeWidth={1.4} strokeOpacity={0.55} />
       ))}
-      {hit.map((k) => (
-        <rect key={`h${k}`} x={q(KX + k * KW + 4)} y={KY - 120} width={q(KW - 8)} height={114} rx={6} fill={accent} />
+      {hits.map((n) => (
+        <rect key={`h${n.k}`} x={q(KX + n.k * KW + 4)} y={n.y} width={q(KW - 8)} height={n.h} rx={7} fill="url(#keys-hot)" />
       ))}
+      <line x1={KX} x2={KX + 680} y1={KY - 4} y2={KY - 4} stroke={accent} strokeWidth={8} filter="url(#keys-blur)" />
+      <line x1={KX} x2={KX + 680} y1={KY - 4} y2={KY - 4} stroke={accent} strokeWidth={2} />
       {sparks.map((s, i) => (
-        <circle key={`s${i}`} cx={s.x} cy={s.y} r={s.s} fill={fg} opacity={0.7} />
+        <circle key={`s${i}`} cx={s.x} cy={s.y} r={s.s} fill={i % 3 ? fg : accent} opacity={s.o} />
       ))}
-      <line x1={KX} x2={KX + 680} y1={KY - 4} y2={KY - 4} stroke={accent} strokeWidth={4} />
-      <Keyboard fg={fg} lit={Object.fromEntries(hit.map((k) => [k, accent]))} />
+      <SolidKeyboard y={KY} h={128} white={fg} black="#121211" gap="#121211" lit={Object.fromEntries(hits.map((n) => [n.k, accent]))} />
     </g>
   );
 }
@@ -349,8 +447,55 @@ function Terminal({ fg, accent }: { fg: string; accent: string }) {
   );
 }
 
+function Classify({ fg, accent }: { fg: string; accent: string }) {
+  // text in, a small local model on a CPU, a strict JSON label out
+  const widths = [170, 130, 185, 110, 160, 140, 120];
+  const labels = ["finance", "health", "sport"];
+  const pick = 1;
+  const mono = "ui-monospace, SFMono-Regular, Menlo, monospace";
+  return (
+    <g>
+      {widths.map((w, i) => {
+        const y = 150 + i * 50;
+        return (
+          <g key={i}>
+            <rect x={70} y={y - 5} width={w} height={10} rx={5} fill={fg} opacity={0.75} />
+            <path d={`M${70 + w + 14} ${y} C300 ${y} 270 300 318 300`} fill="none" stroke={fg} strokeWidth={1.1} opacity={0.3} />
+          </g>
+        );
+      })}
+      {/* the chip */}
+      {Array.from({ length: 6 }, (_, i) => (
+        <g key={`pin${i}`} stroke={fg} strokeWidth={2}>
+          <line x1={355 + i * 18} x2={355 + i * 18} y1={206} y2={222} />
+          <line x1={355 + i * 18} x2={355 + i * 18} y1={378} y2={394} />
+          <line x1={306} x2={322} y1={255 + i * 18} y2={255 + i * 18} />
+          <line x1={478} x2={494} y1={255 + i * 18} y2={255 + i * 18} />
+        </g>
+      ))}
+      <rect x={322} y={222} width={156} height={156} rx={10} fill={fg} />
+      <text x={400} y={296} textAnchor="middle" fontSize={30} fontFamily={mono} fill="#e3e2dc">CPU</text>
+      <text x={400} y={326} textAnchor="middle" fontSize={15} fontFamily={mono} fill="#e3e2dc" opacity={0.7}>small LLM</text>
+      {labels.map((l, i) => {
+        const y = 220 + i * 80;
+        const on = i === pick;
+        return (
+          <g key={l}>
+            <path d={`M494 300 C525 300 515 ${y} 548 ${y}`} fill="none" stroke={on ? accent : fg} strokeWidth={on ? 2 : 1.1} opacity={on ? 1 : 0.3} />
+            <rect x={548} y={y - 24} width={212} height={48} rx={24} fill={on ? accent : "none"} stroke={on ? accent : fg} strokeWidth={1.5} opacity={on ? 1 : 0.5} />
+            <text x={654} y={y + 6} textAnchor="middle" fontSize={16} fontFamily={mono} fill={on ? "#ecebe6" : fg} opacity={on ? 1 : 0.6}>
+              {`"label": "${l}"`}
+            </text>
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
 const FIGURES: Record<CoverKind, (p: { fg: string; accent: string }) => React.ReactNode> = {
   terminal: Terminal,
+  classify: Classify,
   duet: Duet,
   photo: Photo,
   keys: Keys,

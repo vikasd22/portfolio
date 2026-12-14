@@ -20,15 +20,14 @@ export default function Home() {
         </div>
 
         <div className="relative z-10 mb-[3vw] mt-8 grid grid-cols-2 items-end gap-6 text-sm md:text-base lg:mt-0 lg:grid-cols-12">
-          <Reveal delay={0.5} className="lg:col-span-4 lg:col-start-6">
-            <p className="max-w-[18rem]">
+          <Reveal delay={0.5} className="col-span-2 lg:col-span-5 lg:col-start-6">
+            <p className="max-w-[24rem] text-[clamp(1.15rem,1.55vw,1.6rem)] leading-snug tracking-tight">
               Senior AI engineer &amp; technical leader.
-              <br />
-              Models, agents, and the platforms they run on.
+              <span className="mt-1 block text-[0.8em] text-muted-foreground">Models, agents, and the platforms they run on.</span>
             </p>
-            <AskAi className="mt-5" />
+            <AskAi className="mt-6" />
           </Reveal>
-          <Reveal delay={0.6} className="justify-self-end text-right lg:col-span-3 lg:col-start-10">
+          <Reveal delay={0.6} className="col-span-2 justify-self-start lg:col-span-2 lg:col-start-11 lg:justify-self-end lg:text-right">
             <p className="text-muted-foreground">Based in</p>
             <p>
               Copenhagen, <LocalTime className="tabular-nums" />

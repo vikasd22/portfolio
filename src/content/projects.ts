@@ -9,6 +9,7 @@ export type CoverKind =
   | "keys"
   | "shader"
   | "terminal"
+  | "classify"
   | "documents"
   | "sockets"
   | "graph"
@@ -129,7 +130,7 @@ export const projects: Project[] = [
     field: "Machine learning",
     year: "2024",
     domain: "Open source",
-    cover: "terminal",
+    cover: "classify",
     tone: "paper",
     summary:
       "An open-source study of content classification with quantized language models on llama.cpp: URLs or text in, IAB categories, topics and audience out, on a laptop CPU.",
@@ -218,7 +219,7 @@ export const projects: Project[] = [
     year: "2019",
     domain: "Computational biology",
     cover: "helix",
-    tone: "green",
+    tone: "ink",
     summary:
       "Molecular dynamics and unsupervised machine learning to understand how proteins move, how they bind cholesterol, and where new drug targets might be.",
     context:
@@ -242,7 +243,7 @@ export const projects: Project[] = [
     year: "2026",
     domain: "Music",
     cover: "duet",
-    tone: "signal",
+    tone: "green",
     summary:
       "Two features I built into Piano LED Visualizer, an open-source project that lights an LED strip above the keys from a Raspberry Pi. An AI duet partner that plays along with you, with TypeSafe's Jev deciding how it should feel, and a Score Coach that teaches you a piece from its sheet music.",
     context:
