@@ -14,12 +14,16 @@ const CORS = {
   "Access-Control-Expose-Headers": "Mcp-Session-Id",
 };
 
+// Warm function instances outlive deploys, so the cached profile expires after a minute.
+const TTL_MS = 60_000;
 let cached;
+let cachedAt = 0;
 async function profile(origin) {
-  if (!cached) {
-    const res = await fetch(new URL("/profile.json", origin));
+  if (!cached || Date.now() - cachedAt > TTL_MS) {
+    const res = await fetch(new URL("/profile.json", origin), { cache: "no-store" });
     if (!res.ok) throw new Error(`profile.json: ${res.status}`);
     cached = await res.json();
+    cachedAt = Date.now();
   }
   return cached;
 }
@@ -128,7 +132,7 @@ async function handle(msg, origin) {
           capabilities: { tools: { listChanged: false } },
           serverInfo: { name: "vikas-dubey", title: "Vikas Dubey", version: "1.0.0" },
           instructions:
-            "Answers questions about Vikas Dubey, a senior engineer and technical leader in Copenhagen. Start with about_vikas, then get_project for details. Do not invent facts beyond what the tools return.",
+            "Answers questions about Vikas Dubey, a senior AI engineer and technical leader in Copenhagen. Start with about_vikas, then get_project for details. Do not invent facts beyond what the tools return.",
         };
         break;
       case "ping":

@@ -8,6 +8,8 @@ export type CoverKind =
   | "photo"
   | "keys"
   | "shader"
+  | "chat"
+  | "terminal"
   | "documents"
   | "sockets"
   | "graph"
@@ -32,9 +34,63 @@ export type Project = {
   stack: string[];
   note?: string;
   videos?: { src: string; poster: string; caption: string; loop?: boolean }[];
+  links?: { label: string; href: string }[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: "portfolio-mcp",
+    title: "A portfolio agents can read",
+    short: "This site as an MCP server, a Claude skill and llms.txt",
+    field: "Agents",
+    year: "2026",
+    domain: "Personal site",
+    cover: "chat",
+    tone: "paper",
+    summary:
+      "This website doubles as a data source for AI. Add vikas-dubey.com/mcp to Claude or ChatGPT and it looks up my projects and skills by itself. The same content ships as a Claude skill and as plain text.",
+    context:
+      "More and more people ask an assistant before they read a page. A portfolio should answer them too, and say only what is true.",
+    built: [
+      "A read-only MCP server on a Netlify Function, speaking the Streamable HTTP transport, with four tools: an overview, a project list, full write-ups, and how to request my CV.",
+      "One content file feeds everything: the pages, /llms.txt, a downloadable Claude skill and the MCP server, so they never drift apart.",
+      "Ask Claude and Ask ChatGPT buttons that open a chat already pointed at the profile.",
+    ],
+    outcome: [
+      { figure: "4", label: "tools, all read-only" },
+      { figure: "1", label: "source of truth for pages, skill and server" },
+    ],
+    stack: ["MCP", "Netlify Functions", "Next.js", "TypeScript", "Claude skills"],
+    links: [
+      { label: "Try it", href: "/#ask-ai" },
+      { label: "Code on GitHub", href: "https://github.com/vikasd22/portfolio" },
+    ],
+  },
+  {
+    slug: "keyglow-for-agents",
+    title: "Keyglow, driven by agents",
+    short: "A video studio that coding agents can operate end to end",
+    field: "Agents",
+    year: "2026",
+    domain: "Music & video",
+    cover: "terminal",
+    tone: "stone",
+    summary:
+      "Every action in the Keyglow studio also exists as a command that takes and returns JSON. An agent like Claude Code can turn a phone recording and a MIDI file into a finished Reel, then hand the project to a person in the app.",
+    context:
+      "Apps are built for hands on a mouse. Agents need the same power as plain commands with predictable output, or they end up clicking through screens.",
+    built: [
+      "A command line that covers the whole studio: inspect a song, sync a recording to its MIDI, create a project, set any style, cut, and render stills or video in 16:9, 9:16, 1:1 or 4:5.",
+      "JSON on stdout, progress on stderr and clear exit codes, plus a command that describes every style field with its type, range and choices, so an agent can discover what it may change.",
+      "Agents and people share the same project folders. If the app has a project open, it reloads the agent's changes live.",
+      "A house rule in AGENTS.md: no app feature ships without its command, so the two never drift apart.",
+    ],
+    outcome: [
+      { figure: "4", label: "aspect ratios, from widescreen to Reels" },
+      { figure: "JSON", label: "in and out of every command" },
+    ],
+    stack: ["Python", "CLI", "JSON", "Claude Code", "ffmpeg"],
+  },
   {
     slug: "due-diligence-assistant",
     title: "Due diligence assistant",
@@ -94,6 +150,27 @@ export const projects: Project[] = [
     ],
     outcome: [{ figure: "5–10M", label: "data points through the graph each week" }],
     stack: ["PyTorch", "GraphSAGE", "PySpark", "GCP", "Kubernetes", "BigQuery"],
+  },
+  {
+    slug: "llm-content-classification",
+    title: "Classification on a CPU",
+    short: "Small quantized LLMs that answer in strict JSON",
+    field: "Machine learning",
+    year: "2024",
+    domain: "Open source",
+    cover: "terminal",
+    tone: "paper",
+    summary:
+      "An open-source study of content classification with quantized language models on llama.cpp: URLs or text in, IAB categories, topics and audience out, on a laptop CPU.",
+    context:
+      "Classifying content with a hosted model is easy and costly at scale. The question was how far a small local model can go, and how to keep its answers strict and honest.",
+    built: [
+      "A classifier around quantized 7B models on llama.cpp, configured by which labels you want back.",
+      "Prompts and parsing that force strict JSON with little variation between runs.",
+      "Checks for answer quality and hallucinated labels, and a comparison of models for the balance of speed and accuracy.",
+    ],
+    stack: ["Python", "llama.cpp", "Mistral 7B", "GGUF", "Prompt engineering"],
+    links: [{ label: "Code on GitHub", href: "https://github.com/Vikasdubey0551/LLM-content-classification" }],
   },
   {
     slug: "ad-copy-model",
@@ -331,19 +408,55 @@ export const languages = [
   ["Hindi", "Native"],
 ];
 
-export const capabilities = [
-  { group: "AI & ML", items: ["LLMs (Claude, OpenAI, Gemini)", "RAG", "Fine-tuning (LoRA/PEFT)", "Graph neural networks", "NLP", "PyTorch"] },
-  { group: "Agents", items: ["MCP servers & connectors", "Agent skills", "Tool calling", "Human-in-the-loop", "LangChain", "Langfuse evals"] },
-  { group: "Platform", items: ["Azure", "Google Cloud", "AWS", "Terraform & Bicep", "Kubernetes", "MLflow, FastAPI, CI/CD"] },
-  { group: "Data", items: ["PySpark", "Databricks", "Kafka", "PostgreSQL", "BigQuery", "Power BI"] },
+export const capabilities: { group: string; blurb: string; items: string[] }[] = [
+  {
+    group: "LLMs & generative AI",
+    blurb: "Choosing, grounding and tuning models.",
+    items: ["Claude", "OpenAI", "Gemini", "Open models", "RAG", "Vector search", "Fine-tuning (LoRA/PEFT)", "Structured outputs", "Local models (llama.cpp)"],
+  },
+  {
+    group: "Agents & MCP",
+    blurb: "Giving models tools, data and limits.",
+    items: ["MCP servers & connectors", "Agent skills", "Tool calling", "Human-in-the-loop", "Agent-ready CLIs", "LangChain", "Copilot Studio", "TypeSafe Jev"],
+  },
+  {
+    group: "Machine learning",
+    blurb: "From graphs to faces to proteins.",
+    items: ["PyTorch", "Graph neural networks", "Transformers & NLP", "Sentence embeddings", "Computer vision", "Segmentation", "Unsupervised learning", "Molecular dynamics"],
+  },
+  {
+    group: "Cloud",
+    blurb: "Three clouds, in production.",
+    items: ["Azure AI Foundry", "Azure OpenAI", "AI Search", "Container Apps & AKS", "Vertex AI", "BigQuery", "Cloud Run & GKE", "AWS SageMaker & Lambda"],
+  },
+  {
+    group: "Platform & MLOps",
+    blurb: "Shipping it, and keeping it running.",
+    items: ["Terraform", "Bicep", "Docker", "Kubernetes", "Argo CD", "MLflow", "FastAPI", "CI/CD", "Serverless functions"],
+  },
+  {
+    group: "Quality & security",
+    blurb: "Knowing it works, and that it is safe.",
+    items: ["Langfuse tracing & evals", "Grafana", "Playwright", "Snyk", "JFrog", "Entra ID", "Key Vault"],
+  },
+  {
+    group: "Data",
+    blurb: "Pipelines that feed the models.",
+    items: ["PySpark", "Databricks", "Kafka", "PostgreSQL", "MongoDB", "Supabase", "Power BI"],
+  },
+  {
+    group: "Code & craft",
+    blurb: "Front to back, and a bit of art.",
+    items: ["Python", "TypeScript", "React & Next.js", "Vue & Nuxt", "Go", "SQL", "GLSL shaders", "MIDI & audio"],
+  },
 ];
 
 export const site = {
   name: "Vikas Dubey",
-  role: "Senior engineer & technical leader",
+  role: "Senior AI engineer & technical leader",
   city: "Copenhagen",
   email: "vikasdubey0127@gmail.com",
-  github: "https://github.com/vikasd22",
+  github: "https://github.com/Vikasdubey0551",
   linkedin: "", // add the full URL to show it
   scholar: "", // add the Google Scholar URL to show it
 };

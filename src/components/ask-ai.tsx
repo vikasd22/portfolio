@@ -51,46 +51,29 @@ export function AskAi() {
             ))}
           </Reveal>
 
-          <div className="mt-16 grid gap-10 border-t pt-10 md:grid-cols-2">
-            <Reveal>
-              <h3 className="font-medium">Connect it as an MCP server</h3>
-              <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-                Add this URL as a custom connector in Claude, or as a connector in ChatGPT&apos;s developer mode. Your AI can then look up my
-                projects, skills and how to reach me whenever you ask.
-              </p>
-              <button
-                type="button"
-                onClick={copy}
-                className="mt-5 inline-flex max-w-full items-center gap-3 rounded-full border border-ink py-2.5 pl-5 pr-4 text-sm transition-colors hover:bg-ink hover:text-paper"
-                aria-label={`Copy ${MCP_URL}`}
-              >
-                <code className="truncate">{MCP_URL}</code>
-                {copied ? <Check className="size-4 shrink-0" /> : <Copy className="size-4 shrink-0" />}
-                <span className="sr-only" aria-live="polite">
-                  {copied ? "Copied" : ""}
-                </span>
-              </button>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h3 className="font-medium">Or install a Claude skill</h3>
-              <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-                A small skill with my profile and projects. Upload the zip in Claude under Settings, Capabilities, Skills. Any other AI can
-                read the same thing as plain text.
-              </p>
-              <div className="mt-5 flex flex-wrap items-center gap-5 text-sm">
-                <a
-                  href="/vikas-dubey-skill.zip"
-                  download
-                  className="inline-flex items-center gap-2 rounded-full border border-ink px-5 py-2.5 transition-colors hover:bg-ink hover:text-paper"
-                >
-                  <Download className="size-4" /> Claude skill (.zip)
-                </a>
-                <a href="/llms.txt" className="link-u">
-                  llms.txt
-                </a>
-              </div>
-            </Reveal>
-          </div>
+          <Reveal delay={0.1} className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted-foreground">
+            <span>Or plug me into your own AI:</span>
+            <button
+              type="button"
+              onClick={copy}
+              className="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-foreground transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+              aria-label={`Copy the MCP server address, ${MCP_URL}`}
+              title="Add as a custom connector in Claude, or in ChatGPT's developer mode"
+            >
+              <span>MCP server</span>
+              {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
+              <span className="sr-only" aria-live="polite">
+                {copied ? "Copied" : ""}
+              </span>
+            </button>
+            <a href="/vikas-dubey-skill.zip" download className="link-u inline-flex items-center gap-1.5 text-foreground">
+              <Download className="size-3.5" /> Claude skill
+            </a>
+            <a href="/llms.txt" className="link-u text-foreground">
+              llms.txt
+            </a>
+            {copied && <span className="text-foreground">Copied {MCP_URL}</span>}
+          </Reveal>
         </div>
       </div>
     </section>

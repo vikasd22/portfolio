@@ -41,6 +41,18 @@ export function SiteFooter() {
           >
             {site.email}
           </a>
+          {socials.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 rounded-full border border-paper/25 px-6 py-4 transition-colors hover:border-paper hover:bg-paper hover:text-ink"
+            >
+              {s.label}
+              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          ))}
         </div>
 
         <div className="mt-24 grid gap-8 border-t border-paper/15 pt-6 text-sm sm:grid-cols-3">

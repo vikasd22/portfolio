@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
-import { capabilities, papers, projects } from "@/content/projects";
+import { papers, projects } from "@/content/projects";
 import { AskAi } from "@/components/ask-ai";
+import { Capabilities } from "@/components/capabilities";
 import { Portrait } from "@/components/portrait";
 import { Reveal } from "@/components/reveal";
 import { FitText } from "@/components/fit-text";
@@ -22,7 +23,7 @@ export default function Home() {
           <Reveal delay={0.5}>
             <ArrowDownRight className="mb-5 size-5" />
             <p className="max-w-[16rem]">
-              Senior engineer &amp; technical leader.
+              Senior AI engineer &amp; technical leader.
               <br />
               Models, agents, and the platforms they run on.
             </p>
@@ -69,24 +70,7 @@ export default function Home() {
         <WorkIndex projects={projects} />
       </section>
 
-      {/* capabilities */}
-      <section className="gutter border-t py-24 md:py-32">
-        <div className="grid gap-12 md:grid-cols-12">
-          <h2 className="label md:col-span-3">Capabilities</h2>
-          <div className="grid gap-10 sm:grid-cols-2 md:col-span-9 lg:grid-cols-4">
-            {capabilities.map((c, i) => (
-              <Reveal key={c.group} delay={i * 0.06}>
-                <h3 className="border-b pb-3 font-medium">{c.group}</h3>
-                <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-                  {c.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Capabilities />
 
       {/* research */}
       <section className="gutter border-t py-24 md:py-32">

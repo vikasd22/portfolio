@@ -323,7 +323,59 @@ function Shader({ fg, accent }: { fg: string; accent: string }) {
   );
 }
 
+function Chat({ fg, accent }: { fg: string; accent: string }) {
+  // a question, two tool calls, an answer
+  const tools = ["about_vikas()", "get_project(…)"];
+  return (
+    <g fontFamily="inherit">
+      <rect x={380} y={70} width={340} height={70} rx={35} fill={fg} />
+      <rect x={420} y={98} width={220} height={14} rx={7} fill="#ecebe6" />
+      {tools.map((t, i) => (
+        <g key={t} transform={`translate(${110 + i * 40} ${185 + i * 78})`}>
+          <rect width={300} height={56} rx={28} fill="none" stroke={fg} strokeWidth={2} strokeDasharray="7 6" />
+          <circle cx={30} cy={28} r={9} fill={accent} />
+          <text x={52} y={36} fontSize={22} fill={fg}>
+            {t}
+          </text>
+        </g>
+      ))}
+      <rect x={80} y={370} width={460} height={160} rx={30} fill="none" stroke={fg} strokeWidth={2} />
+      {[0, 1, 2, 3].map((k) => (
+        <rect key={k} x={115} y={405 + k * 28} width={[380, 320, 350, 210][k]} height={12} rx={6} fill={fg} opacity={0.8} />
+      ))}
+    </g>
+  );
+}
+
+function Terminal({ fg, accent }: { fg: string; accent: string }) {
+  const lines: [string, boolean][] = [
+    ["$ keyglow project new --song take.mid", true],
+    ['{ "id": "nocturne", "notes": 412 }', false],
+    ["$ keyglow project set nocturne palette=ember", true],
+    ['{ "ok": true }', false],
+    ["$ keyglow project render nocturne --aspect 9:16", true],
+    ['{ "out": "nocturne.mp4" }', false],
+  ];
+  return (
+    <g fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <rect x={70} y={70} width={660} height={460} rx={14} fill="none" stroke={fg} strokeWidth={2} />
+      <line x1={70} x2={730} y1={116} y2={116} stroke={fg} strokeWidth={1.5} opacity={0.5} />
+      {[0, 1, 2].map((i) => (
+        <circle key={i} cx={100 + i * 26} cy={93} r={7} fill={i === 0 ? accent : "none"} stroke={fg} strokeWidth={1.5} />
+      ))}
+      {lines.map(([t, cmd], i) => (
+        <text key={i} x={100} y={170 + i * 58} fontSize={21} fill={cmd ? fg : accent} opacity={cmd ? 1 : 0.95}>
+          {t}
+        </text>
+      ))}
+      <rect x={100} y={490} width={14} height={24} fill={fg} />
+    </g>
+  );
+}
+
 const FIGURES: Record<CoverKind, (p: { fg: string; accent: string }) => React.ReactNode> = {
+  chat: Chat,
+  terminal: Terminal,
   duet: Duet,
   photo: Photo,
   keys: Keys,

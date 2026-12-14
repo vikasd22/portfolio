@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getProject, nextProject, projects } from "@/content/projects";
 import { ProjectCover } from "@/components/project-cover";
 import { LineReveal, Reveal } from "@/components/reveal";
@@ -55,6 +55,25 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             </Reveal>
           ))}
         </dl>
+
+        {p.links && (
+          <Reveal delay={0.3} className="mt-8 flex flex-wrap gap-3">
+            {p.links.map((l) => {
+              const external = l.href.startsWith("http");
+              return (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="group inline-flex items-center gap-2 rounded-full border border-ink px-5 py-2.5 text-sm transition-colors hover:bg-ink hover:text-paper"
+                >
+                  {l.label}
+                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              );
+            })}
+          </Reveal>
+        )}
       </header>
 
       <Reveal delay={0.25} className="gutter mt-10 md:mt-14">

@@ -64,6 +64,9 @@ export function SiteHeader() {
             );
           })}
         </ul>
+        <a href={site.github} target="_blank" rel="noopener noreferrer" className="link-u hidden md:inline">
+          GitHub
+        </a>
         <a
           href={cvHref}
           className="-mt-1.5 whitespace-nowrap rounded-full bg-ink px-3.5 py-1.5 text-paper transition-colors duration-300 hover:bg-green"

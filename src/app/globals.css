@@ -131,7 +131,27 @@
   }
 }
 
+/* Capabilities bands: two copies side by side, slid by half their width for a seamless loop. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 80s linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+}
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none !important;
+  }
+
   html {
     scroll-behavior: auto;
   }
