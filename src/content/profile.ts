@@ -9,7 +9,7 @@ export const ORIGIN = "https://vikas-dubey.com";
 
 export const bio =
   "Vikas Dubey is a senior AI engineer and technical leader in Copenhagen. He builds AI products, the agents behind them and the platforms they run on, " +
-  "and in his own time makes music and image tools: an AI piano accompanist, a GPU piano-video renderer, a photo tool that restores real faces after AI edits. " +
+  "and in his own time makes music and image tools: an AI piano accompanist and score coach, a GPU piano-video renderer, a photo tool that restores real faces after AI edits. " +
   "He started in science, with a PhD on how proteins move.";
 
 export const cvRequest = {

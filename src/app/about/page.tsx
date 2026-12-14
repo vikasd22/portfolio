@@ -32,7 +32,7 @@ export default function AboutPage() {
           <Reveal delay={0.05}>
             <p className="text-muted-foreground">
               Most days that means AI products, the agents behind them and the platforms they run on. Outside work I build things for
-              the piano and the camera: an accompanist that plays along with me, a renderer for glowing piano videos, a tool that undoes
+              the piano and the camera: an accompanist that plays along with me and a coach that teaches me a score, a renderer for glowing piano videos, a tool that undoes
               what AI editors do to faces.
             </p>
           </Reveal>

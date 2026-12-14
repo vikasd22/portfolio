@@ -30,3 +30,9 @@
   from = "/work/portfolio-mcp/*"
   to = "/#ask-ai"
   status = 301
+
+# the piano project was renamed to its real name
+[[redirects]]
+  from = "/work/ai-piano-duet/*"
+  to = "/work/piano-led-visualizer/"
+  status = 301
