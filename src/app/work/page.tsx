@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import { projects } from "@/content/projects";
+import { LineReveal } from "@/components/reveal";
+import { WorkIndex } from "@/components/work-index";
+
+export const metadata: Metadata = {
+  title: "Work",
+  description: "Projects by Vikas Dubey: AI agents, machine learning, platforms and computational biology.",
+};
+
+export default function WorkPage() {
+  return (
+    <div className="gutter pb-32 pt-20 md:pt-28">
+      <div className="mb-16 flex items-end justify-between gap-6 md:mb-24">
+        <h1 className="display text-[clamp(4rem,14vw,13rem)]">
+          <LineReveal lines={["Work"]} />
+        </h1>
+        <p className="max-w-[18rem] pb-3 text-sm text-muted-foreground md:text-base">
+          Seven projects, from agents for investors back to protein simulations. Filter by field, or switch to a grid.
+        </p>
+      </div>
+      <WorkIndex projects={projects} showToggle />
+    </div>
+  );
+}
