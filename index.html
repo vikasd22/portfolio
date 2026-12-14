@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="prompt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vikas Dubey: from atoms to agents</title>
+  <meta name="description" content="Vikas Dubey builds AI that reads, reasons and acts. He was a computational biologist and is now an AI engineer working on language models, graph learning and agents.">
+  <meta property="og:title" content="Vikas Dubey: everything is a graph">
+  <meta property="og:description" content="From simulating proteins to building AI agents. A portfolio you travel through like a network.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vikas-dubey.com/">
+  <meta name="theme-color" content="#060915">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try { const m = localStorage.getItem('mode'); if (m) document.documentElement.dataset.mode = m; } catch (e) {}
+  </script>
+</head>
+<body>
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="scope" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="probe" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="mark" href="#hero" aria-label="Back to top"><span class="mark-dot"></span>vikas dubey</a>
+    <nav class="nav mono" aria-label="Sections">
+      <a href="#atoms">atoms</a>
+      <a href="#graphs">graphs</a>
+      <a href="#agents">agents</a>
+      <a href="#work">artefacts</a>
+      <a href="#skills">skills</a>
+      <a href="#ask">ask</a>
+    </nav>
+    <div class="controls">
+      <button class="sound mono" id="sound" aria-pressed="false" title="A very soft hum that follows the network">sound <span>off</span></button>
+      <button class="mode mono" id="mode" aria-label="Switch between AI-lab and wet-lab look">
+        <span data-m="prompt">prompt</span><span data-m="probe">probe</span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="rail mono" aria-hidden="true">
+    <div class="rail-line"><i></i></div>
+    <a href="#atoms" data-act="0"><b></b>atoms</a>
+    <a href="#graphs" data-act="1"><b></b>graphs</a>
+    <a href="#agents" data-act="2"><b></b>agents</a>
+  </aside>
+
+  <main>
+    <section id="hero" class="hero">
+      <p class="eyebrow mono reveal">node 0 · copenhagen</p>
+      <h1 class="reveal">Everything<br>is a <em>graph</em>.</h1>
+      <p class="lede reveal">I'm Vikas. I started out simulating how proteins move. Now I build AI that reads, reasons and acts. The shapes are the same; the networks just got bigger.</p>
+      <div class="cta reveal">
+        <a class="btn" href="#atoms">travel the network <span aria-hidden="true">↓</span></a>
+        <a class="btn ghost" href="#ask">ask the graph <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="atoms" class="act" data-act="0">
+      <p class="act-num mono reveal"><span>I</span> atoms</p>
+      <h2 class="reveal">It began with molecules that refused to sit still.</h2>
+      <p class="reveal">During a PhD in computational biology I ran molecular dynamics simulations of proteins and membranes, atom by atom and femtosecond by femtosecond. Then I used unsupervised learning to find the shapes worth chasing as drug targets.</p>
+      <p class="facts mono reveal">3 papers · PLOS Comp Bio · eLife · J. Phys. Chem. B</p>
+    </section>
+
+    <section id="graphs" class="act" data-act="1">
+      <p class="act-num mono reveal"><span>II</span> graphs</p>
+      <h2 class="reveal">Then the molecules became people.</h2>
+      <p class="reveal">A protein is a graph of atoms. An audience is a graph of people, devices and pages. I took the same instinct into machine learning: graph neural networks that turn millions of weekly signals into cohorts, and work out which scattered devices belong to one person.</p>
+      <p class="facts mono reveal">5–10M data points a week · +25% on client KPIs</p>
+    </section>
+
+    <section id="agents" class="act" data-act="2">
+      <p class="act-num mono reveal"><span>III</span> agents</p>
+      <h2 class="reveal">Now the graph does the work.</h2>
+      <p class="reveal">Today I build agents: language models that call tools, pull the right data, check with a person before anything important, and hand results to each other. I build what sits underneath too: the cloud platform, the infrastructure as code, the tracing and the evals. That way they still work on a dull Tuesday, not just in the demo.</p>
+      <p class="facts mono reveal">MCP · agents &amp; skills · RAG · human in the loop</p>
+    </section>
+
+    <section id="work" class="work">
+      <header class="section-head reveal">
+        <p class="eyebrow mono">artefacts</p>
+        <h2>Six things I've built, <em>shown</em> rather than listed.</h2>
+      </header>
+
+      <article class="artefact reveal" data-project="dd">
+        <div class="demo dd" id="demo-dd" aria-label="Animation: a stack of documents condenses into a short cited answer while the time bar shrinks to a tenth">
+          <div class="dd-docs"></div>
+          <div class="dd-answer mono">
+            <p>↳ summary of 41 documents</p>
+            <p>↳ 6 risks flagged, each with a source</p>
+            <p>↳ open questions for the deal team</p>
+          </div>
+          <div class="dd-meter mono"><span>time spent</span><div class="bar"><i></i></div><b>100%</b></div>
+        </div>
+        <div class="copy">
+          <p class="num mono">01</p>
+          <h3>Due diligence at a tenth of the time</h3>
+          <p>A research assistant for investment teams. It reads the filings, papers and data rooms, cites every claim, and hands back the questions worth asking. Due diligence takes about 90% less time and insight arrives about 80% faster.</p>
+          <p class="tags mono">LLMs · RAG · agents · Azure</p>
+        </div>
+      </article>
+
+      <article class="artefact flip reveal" data-project="id">
+        <div class="demo id">
+          <canvas id="demo-id" aria-label="Interactive: scattered devices snap together into the people they belong to. Click to toggle."></canvas>
+          <p class="demo-hint mono">click to resolve</p>
+        </div>
+        <div class="copy">
+          <p class="num mono">02</p>
+          <h3>Scattered dots, one person</h3>
+          <p>Identity resolution with graph neural networks. Phones, laptops and browsers that look like strangers turn out to belong to the same person. That meant better targeting, and client KPIs went up 25%.</p>
+          <p class="tags mono">GNNs · GraphSAGE · PySpark · Kubernetes</p>
+        </div>
+      </article>
+
+      <article class="artefact reveal" data-project="copy">
+        <div class="demo copywriter" aria-label="Animation: one line of ad copy rewritten in several brand voices">
+          <p class="voice mono">voice: <b id="voice-name">playful</b></p>
+          <p class="typed"><span id="typed"></span><i class="caret"></i></p>
+          <p class="brief mono">brief: a winter jacket</p>
+        </div>
+        <div class="copy">
+          <p class="num mono">03</p>
+          <h3>A copywriter with many voices</h3>
+          <p>I fine-tuned an open 7B language model with LoRA to write ad copy and classify content. You give it one brief and get many voices back, every one of them on brand.</p>
+          <p class="tags mono">fine-tuning · LoRA · PyTorch</p>
+        </div>
+      </article>
+
+      <article class="artefact flip reveal" data-project="voice">
+        <div class="demo wave">
+          <canvas id="demo-wave" aria-label="Animation: a call waveform that changes colour as the caller's mood shifts"></canvas>
+          <div class="wave-read mono"><span id="mood">calm</span><div class="score"><i id="score"></i></div></div>
+          <p class="wave-line" id="wave-line">“Hi, I'm calling about my order.”</p>
+        </div>
+        <div class="copy">
+          <p class="num mono">04</p>
+          <h3>Listening for feeling</h3>
+          <p>Real-time sentiment and quality scoring for customer-service calls and messages. It runs on transfer-learned BERT models in the cloud and is packaged so others can retrain it.</p>
+          <p class="tags mono">NLP · BERT · AWS</p>
+        </div>
+      </article>
+
+      <article class="artefact reveal" data-project="plug">
+        <div class="demo plug">
+          <svg id="demo-plug" viewBox="0 0 400 260" role="img" aria-label="Interactive plug board: tools connect to a central model. Click a tool to plug or unplug it."></svg>
+          <p class="demo-hint mono" id="plug-status">click a tool to plug it in</p>
+        </div>
+        <div class="copy">
+          <p class="num mono">05</p>
+          <h3>A plug board for AI</h3>
+          <p>An internal AI platform where models reach company and licensed data securely through MCP servers and reusable skills. Everything is infrastructure as code from the first line, so the whole platform can be rebuilt from a repo.</p>
+          <p class="tags mono">MCP · agent skills · Terraform · Azure</p>
+        </div>
+      </article>
+
+      <article class="artefact flip reveal" data-project="fold">
+        <div class="demo fold">
+          <canvas id="demo-fold" aria-label="Interactive 3D protein chain. Drag to rotate."></canvas>
+          <p class="demo-hint mono">drag to rotate</p>
+        </div>
+        <div class="copy">
+          <p class="num mono">06</p>
+          <h3>Folding for drug targets</h3>
+          <p>I used molecular dynamics and unsupervised learning to see how proteins bind cholesterol, how a pump switches on, and where a drug might hold on. The work was published in PLOS Computational Biology and eLife.</p>
+          <p class="tags mono">molecular dynamics · clustering · HPC</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="skills" class="skills">
+      <header class="section-head reveal">
+        <p class="eyebrow mono">skills</p>
+        <h2>A constellation, <em>not</em> a progress bar.</h2>
+        <p class="sub">Hover or tap a star to see how I use it and where it has shown up.</p>
+      </header>
+      <div class="sky reveal">
+        <div class="constellation" id="constellation">
+          <svg class="sky-lines" id="sky-lines" aria-hidden="true"></svg>
+        </div>
+        <aside class="readout" id="readout" aria-live="polite">
+          <p class="mono r-label">selected star</p>
+          <h3 id="r-name">pick one</h3>
+          <p id="r-how">Every skill here has been used on something real. Choose one to see where.</p>
+          <p class="mono r-label">used in</p>
+          <ul id="r-uses" class="mono"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ask" class="ask">
+      <header class="section-head reveal">
+        <p class="eyebrow mono">ask the graph</p>
+        <h2>Ask, and a node <em>answers</em>.</h2>
+      </header>
+      <form class="ask-form reveal" id="ask-form" autocomplete="off">
+        <label for="ask-input" class="sr">Ask a question about Vikas</label>
+        <input id="ask-input" type="text" placeholder="What do you build with agents?" maxlength="160">
+        <button type="submit" class="mono">ask →</button>
+      </form>
+      <div class="ask-chips mono reveal" id="ask-chips">
+        <button type="button">What's MCP?</button>
+        <button type="button">Why biology to AI?</button>
+        <button type="button">Which clouds?</button>
+        <button type="button">Can we work together?</button>
+      </div>
+      <div class="ask-answer" id="ask-answer" aria-live="polite"></div>
+      <p class="ask-note mono">These answers come from a small index built into this page. No AI model is called here. That's what my day job is for.</p>
+    </section>
+  </main>
+
+  <footer id="contact" class="foot">
+    <p class="hello mono"><span>hello</span> · <span>hej</span> · <span lang="hi">नमस्ते</span></p>
+    <h2>Let's connect<br>a few <em>nodes</em>.</h2>
+    <div class="links">
+      <a class="btn" href="mailto:vikasdubey0127@gmail.com">email me</a>
+      <a class="btn ghost" href="https://github.com/vikasd22" target="_blank" rel="noopener">github</a>
+    </div>
+    <div class="exploring mono">
+      <span class="pulse" aria-hidden="true"></span>
+      currently exploring: agent evals, MCP security, and what AI does to software businesses
+    </div>
+    <p class="fine mono">© 2026 Vikas Dubey · Copenhagen · <span class="egg">psst: type <b>fold</b> anywhere</span></p>
+  </footer>
+
+  <div class="toast mono" id="toast" role="status"></div>
+
+  <script src="js/network.js" defer></script>
+  <script src="js/demos.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
