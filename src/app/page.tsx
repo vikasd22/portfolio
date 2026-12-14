@@ -21,7 +21,7 @@ export default function Home() {
           <Reveal delay={0.5}>
             <ArrowDownRight className="mb-5 size-5" />
             <p className="max-w-[16rem]">
-              AI engineer &amp; tech lead.
+              Senior engineer &amp; technical leader.
               <br />
               Models, agents, and the platforms they run on.
             </p>

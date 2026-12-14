@@ -16,7 +16,11 @@ export function SiteFooter() {
       <div className="gutter pb-8 pt-24 md:pt-36">
         <div className="flex items-center gap-5">
           <Portrait className="size-16 shrink-0 rounded-full md:size-24" />
-          <h2 className="headline text-[clamp(2.6rem,7.5vw,7.5rem)]">Let&apos;s work together</h2>
+          <h2 className="headline text-[clamp(2.4rem,6.5vw,6.5rem)]">
+            Let&apos;s connect,
+            <br />
+            let&apos;s work together
+          </h2>
         </div>
 
         <div className="relative mt-14 border-t border-paper/20 md:mt-20">

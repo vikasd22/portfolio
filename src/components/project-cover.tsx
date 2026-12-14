@@ -205,7 +205,129 @@ function Helix({ fg, accent }: { fg: string; accent: string }) {
   );
 }
 
+/* A three-octave keyboard along the bottom; `lit` maps white-key index to a fill. */
+const KX = 60;
+const KW = 680 / 21;
+const KY = 430;
+function Keyboard({ fg, lit = {} }: { fg: string; lit?: Record<number, string> }) {
+  return (
+    <g>
+      {Array.from({ length: 21 }, (_, i) => (
+        <rect key={i} x={q(KX + i * KW)} y={KY} width={q(KW)} height={140} fill={lit[i] ?? "none"} stroke={fg} strokeWidth={1.5} />
+      ))}
+      {Array.from({ length: 21 }, (_, i) =>
+        [0, 1, 3, 4, 5].includes(i % 7) && i < 20 ? (
+          <rect key={`b${i}`} x={q(KX + (i + 1) * KW - KW * 0.3)} y={KY} width={q(KW * 0.6)} height={86} fill={fg} />
+        ) : null,
+      )}
+    </g>
+  );
+}
+
+function Duet({ fg, accent }: { fg: string; accent: string }) {
+  // the player's melody, and the same shape answered a beat later, a fifth up
+  const melody = [2, 4, 5, 4, 7, 6, 4, 2];
+  const step = 44;
+  const bar = (k: number, i: number, fill: string, key: string) => (
+    <rect key={key} x={q(KX + k * KW + 5)} y={q(KY - 18 - (i + 1) * step)} width={q(KW - 10)} height={step - 10} rx={4} fill={fill} />
+  );
+  return (
+    <g>
+      {melody.map((k, i) => bar(k, i, fg, `p${i}`))}
+      {melody.map((k, i) => bar(k + 4, i + 1, accent, `a${i}`))}
+      <Keyboard fg={fg} lit={{ [melody[0]]: fg, [melody[0] + 4]: accent }} />
+    </g>
+  );
+}
+
+function Keys({ fg, accent }: { fg: string; accent: string }) {
+  const r = rng(5);
+  const notes = Array.from({ length: 14 }, () => ({ k: Math.floor(r() * 20), y: q(40 + r() * 300), h: q(40 + r() * 120) }));
+  const sparks = Array.from({ length: 70 }, () => ({ x: q(KX + r() * 680), y: q(KY - 6 - Math.pow(r(), 2) * 90), s: q(1 + r() * 2.6) }));
+  const hit = [3, 9, 15];
+  return (
+    <g>
+      {notes.map((n, i) => (
+        <rect key={i} x={q(KX + n.k * KW + 4)} y={n.y} width={q(KW - 8)} height={n.h} rx={6} fill="none" stroke={fg} strokeWidth={2} opacity={0.75} />
+      ))}
+      {hit.map((k) => (
+        <rect key={`h${k}`} x={q(KX + k * KW + 4)} y={KY - 120} width={q(KW - 8)} height={114} rx={6} fill={accent} />
+      ))}
+      {sparks.map((s, i) => (
+        <circle key={`s${i}`} cx={s.x} cy={s.y} r={s.s} fill={fg} opacity={0.7} />
+      ))}
+      <line x1={KX} x2={KX + 680} y1={KY - 4} y2={KY - 4} stroke={accent} strokeWidth={4} />
+      <Keyboard fg={fg} lit={Object.fromEntries(hit.map((k) => [k, accent]))} />
+    </g>
+  );
+}
+
+function Person({ x, y, fill, stroke, dash }: { x: number; y: number; fill: string; stroke?: string; dash?: boolean }) {
+  return (
+    <g fill={fill} stroke={stroke} strokeWidth={stroke ? 2.5 : 0} strokeDasharray={dash ? "8 7" : undefined}>
+      <circle cx={x} cy={y} r={52} />
+      <path d={`M${x - 110} ${y + 190} C${x - 100} ${y + 90} ${x + 100} ${y + 90} ${x + 110} ${y + 190} Z`} />
+    </g>
+  );
+}
+
+function Photo({ fg, accent }: { fg: string; accent: string }) {
+  const r = rng(13);
+  const clutter = Array.from({ length: 26 }, () => ({ x: q(110 + r() * 250), y: q(130 + r() * 120), s: q(3 + r() * 6) }));
+  return (
+    <g>
+      {/* the original: the real person, a cluttered background */}
+      <rect x={80} y={100} width={300} height={400} fill="none" stroke={fg} strokeWidth={1.5} />
+      {clutter.map((c, i) => (
+        <rect key={i} x={c.x} y={c.y} width={c.s} height={c.s} fill={fg} opacity={0.5} />
+      ))}
+      <clipPath id="fp-a">
+        <rect x={80} y={100} width={300} height={400} />
+      </clipPath>
+      <g clipPath="url(#fp-a)">
+        <Person x={230} y={330} fill={fg} />
+      </g>
+      {/* the AI edit: a clean sky, its redrawn person dashed, the real one put back */}
+      <rect x={420} y={100} width={300} height={400} fill="#ecebe6" stroke={fg} strokeWidth={1.5} />
+      {Array.from({ length: 8 }, (_, i) => (
+        <line key={i} x1={420} x2={720} y1={130 + i * 22} y2={130 + i * 22} stroke={accent} strokeWidth={1.5} opacity={0.35} />
+      ))}
+      <clipPath id="fp-b">
+        <rect x={420} y={100} width={300} height={400} />
+      </clipPath>
+      <g clipPath="url(#fp-b)">
+        <Person x={582} y={316} fill="none" stroke={accent} dash />
+        <Person x={570} y={330} fill={fg} />
+      </g>
+      <path d="M388 300 H410 M402 292 L410 300 L402 308" fill="none" stroke={fg} strokeWidth={2} />
+    </g>
+  );
+}
+
+function Shader({ fg, accent }: { fg: string; accent: string }) {
+  const lines = [];
+  for (let j = 0; j < 22; j++) {
+    const pts: string[] = [];
+    for (let i = 0; i <= 80; i++) {
+      const x = 20 + i * 9.5;
+      const y = 150 + j * 19 + Math.sin(x / 85 + j * 0.42) * (8 + j * 1.6) + Math.sin(x / 31 + j) * 3;
+      pts.push(`${i ? "L" : "M"}${q(x)} ${q(y)}`);
+    }
+    lines.push(<path key={j} d={pts.join(" ")} fill="none" stroke={fg} strokeWidth={1.6} opacity={q(0.25 + (j / 22) * 0.7)} />);
+  }
+  return (
+    <g>
+      <circle cx={560} cy={170} r={78} fill={accent} />
+      {lines}
+    </g>
+  );
+}
+
 const FIGURES: Record<CoverKind, (p: { fg: string; accent: string }) => React.ReactNode> = {
+  duet: Duet,
+  photo: Photo,
+  keys: Keys,
+  shader: Shader,
   documents: Documents,
   sockets: Sockets,
   graph: Graph,

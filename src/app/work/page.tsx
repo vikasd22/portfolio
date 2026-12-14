@@ -16,7 +16,7 @@ export default function WorkPage() {
           <LineReveal lines={["Work"]} />
         </h1>
         <p className="max-w-[18rem] pb-3 text-sm text-muted-foreground md:text-base">
-          Seven projects, from agents for investors back to protein simulations. Filter by field, or switch to a grid.
+          Work and side projects, from a piano that plays back to protein simulations. Filter by field, or switch to a grid.
         </p>
       </div>
       <WorkIndex projects={projects} showToggle />

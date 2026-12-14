@@ -25,7 +25,6 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
   const next = nextProject(p.slug);
 
   const meta = [
-    ["Role", p.role],
     ["Field", p.field],
     ["Domain", p.domain],
     ["Year", p.year],
@@ -48,7 +47,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <LineReveal lines={[p.title]} />
         </h1>
 
-        <dl className="mt-14 grid grid-cols-2 border-t md:mt-20 md:grid-cols-4">
+        <dl className="mt-14 grid grid-cols-2 border-t md:mt-20 md:grid-cols-3">
           {meta.map(([k, v], i) => (
             <Reveal key={k} delay={0.15 + i * 0.05} className="border-b py-5 pr-4 md:border-b-0">
               <dt className="label">{k}</dt>
@@ -90,9 +89,10 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         </ol>
       </section>
 
+      {p.outcome && (
       <section className="bg-ink py-20 text-paper md:py-28">
         <div className="gutter grid gap-10 md:grid-cols-12">
-          <h2 className="label !text-paper/50 md:col-span-3">Outcome</h2>
+          <h2 className="label !text-paper/50 md:col-span-3">In numbers</h2>
           <div className="grid gap-12 sm:grid-cols-2 md:col-span-9">
             {p.outcome.map((o, i) => (
               <Reveal key={o.label} delay={i * 0.08}>
@@ -103,8 +103,9 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           </div>
         </div>
       </section>
+      )}
 
-      <section className="gutter grid gap-10 py-20 md:grid-cols-12 md:py-28">
+      <section className={`gutter grid gap-10 py-20 ${p.outcome ? "" : "border-t "} md:grid-cols-12 md:py-28`}>
         <h2 className="label md:col-span-3">Tools</h2>
         <div className="md:col-span-9">
           <ul className="flex flex-wrap gap-2">

@@ -7,7 +7,7 @@ import { LineReveal, Reveal } from "@/components/reveal";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Vikas Dubey: AI engineer and tech lead in Copenhagen, with a PhD in computational biology.",
+  description: "Vikas Dubey: senior engineer and technical leader in Copenhagen, with a PhD in computational biology.",
 };
 
 const background = [
@@ -37,14 +37,14 @@ export default function AboutPage() {
         <div className="space-y-6 text-lg leading-relaxed md:col-span-6 md:col-start-7 md:text-xl">
           <Reveal>
             <p className="headline text-[clamp(1.6rem,2.6vw,2.4rem)]">
-              I&apos;m an AI engineer and tech lead in Copenhagen. I take ideas from a first conversation to something people use every day.
+              I&apos;m a senior engineer and technical leader in Copenhagen. I take ideas from a first conversation to something people use every day.
             </p>
           </Reveal>
           <Reveal delay={0.05}>
             <p className="text-muted-foreground">
-              Today that means AI products for investment teams: research assistants, the agents behind them, and the platform they run on.
-              I write the business cases too, negotiate with data vendors, and spend a lot of time explaining complex ideas to people who
-              don&apos;t need to know how a transformer works.
+              Most days that means AI products, the agents behind them and the platforms they run on. Outside work I build things for
+              the piano and the camera: an accompanist that plays along with me, a renderer for glowing piano videos, a tool that undoes
+              what AI editors do to faces.
             </p>
           </Reveal>
           <Reveal delay={0.1}>

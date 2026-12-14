@@ -1,15 +1,26 @@
-// Every fact here comes from Vikas's CV. Keep it that way: no invented metrics or clients.
+// Work projects come from Vikas's CV, side projects from his own repos. No invented metrics or clients,
+// and keep employer detail light: no job duties or percentage KPIs.
 
-export type Field = "Agents" | "Machine learning" | "Platform" | "Science";
+export type Field = "Side projects" | "Agents" | "Machine learning" | "Platform" | "Science";
 
-export type CoverKind = "documents" | "sockets" | "graph" | "type" | "signal" | "waveform" | "helix";
+export type CoverKind =
+  | "duet"
+  | "photo"
+  | "keys"
+  | "shader"
+  | "documents"
+  | "sockets"
+  | "graph"
+  | "type"
+  | "signal"
+  | "waveform"
+  | "helix";
 
 export type Project = {
   slug: string;
   title: string;
   short: string; // one line for the index
   field: Field;
-  role: string;
   year: string;
   domain: string;
   cover: CoverKind;
@@ -17,35 +28,124 @@ export type Project = {
   summary: string;
   context: string;
   built: string[];
-  outcome: { figure: string; label: string }[];
+  outcome?: { figure: string; label: string }[];
   stack: string[];
   note?: string;
 };
 
 export const projects: Project[] = [
   {
+    slug: "ai-piano-duet",
+    title: "AI piano duet",
+    short: "A second pair of hands that plays along with you",
+    field: "Side projects",
+    year: "2026",
+    domain: "Music",
+    cover: "duet",
+    tone: "signal",
+    summary:
+      "An accompanist for a real piano. It listens over MIDI, answers your melody or plays a left hand under it, and lights its own notes on an LED strip above the keys. TypeSafe's Jev model decides how it should feel.",
+    context:
+      "Practising alone is quiet. Generative music models improvise, but at the piano you want a partner you can predict: one that follows your key, your tempo and your energy without wandering off.",
+    built: [
+      "Two modes you pick up front. Fugue answers each note a beat later, a diatonic fifth up, timed to your own tempo. Accompany plays an arpeggio, an Alberti bass or block chords on the harmony you are implying.",
+      "Every few notes, Jev judges how energetic the reply should be and which pattern fits the phrase. It returns typed judgments, never notes, so the music itself stays in code.",
+      "Built into the open-source Piano LED Visualizer on a Raspberry Pi. The AI's notes light up in their own colour, and without an API key it still plays, just with fixed dynamics.",
+    ],
+    outcome: [
+      { figure: "2", label: "modes you can predict: Fugue and Accompany" },
+      { figure: "0", label: "notes written by the model. It only judges." },
+    ],
+    stack: ["Python", "MIDI", "TypeSafe Jev", "Raspberry Pi", "LED strip"],
+    note: "Built on a fork of Piano LED Visualizer by onlaj.",
+  },
+  {
+    slug: "fix-pics",
+    title: "fix-pics",
+    short: "Keep the AI's edit, put the real people back",
+    field: "Side projects",
+    year: "2026",
+    domain: "Photography",
+    cover: "photo",
+    tone: "mint",
+    summary:
+      "A photo tool for the age of AI editors. ChatGPT and Gemini are great at fixing light, backgrounds and clutter, but they quietly redraw the people too. fix-pics keeps the edit and puts the real faces back.",
+    context:
+      "After an AI edit, your friends look almost like themselves: a different smile, bigger hair, smoother skin. Almost is the problem.",
+    built: [
+      "Aligns the edit with the original using SIFT features and RANSAC, then fits each person separately, because the AI nudges people on their own.",
+      "Cuts subjects out with BiRefNet and outlines each head with a face and hair parser, so it swaps back face and hair by default, or whole people if you ask.",
+      "Blends along the seam to match the AI's skin tone and light, removes halos, and upscales the AI's smaller image with Real-ESRGAN to match the original's detail.",
+      "Runs locally, as a command-line tool and a small editor where you can paint corrections.",
+    ],
+    outcome: [
+      { figure: "~15 s", label: "for a typical image on an M-series Mac" },
+      { figure: "3", label: "ways to swap: face and hair, face only, or whole people" },
+    ],
+    stack: ["Python", "OpenCV", "BiRefNet", "MediaPipe", "Real-ESRGAN"],
+  },
+  {
+    slug: "keyglow",
+    title: "Keyglow",
+    short: "Any MIDI file into a glowing piano video",
+    field: "Side projects",
+    year: "2026",
+    domain: "Music & video",
+    cover: "keys",
+    tone: "ink",
+    summary:
+      "A GPU renderer and desktop app that turns a MIDI file, or whatever you play on a keyboard, into a piano video: glass note frames, drifting particles, and light that fans over the keys as notes land.",
+    context:
+      "Piano videos with falling notes are how many people learn songs today. Keyglow makes them from any MIDI file, with a look you can tune down to the last particle.",
+    built: [
+      "Wrote the renderer as OpenGL shaders: about 35 frames a second at 1080p on a laptop, and renders up to 4K.",
+      "A style system for keys, notes, particles and the edge line, with a studio UI for live preview, presets and background renders.",
+      "Packaged as a Mac app with its own ffmpeg and plug-and-play MIDI keyboards, plus a command line that scripts and agents can drive.",
+    ],
+    outcome: [
+      { figure: "35 fps", label: "while rendering 1080p on an M1 Pro" },
+      { figure: "4K", label: "maximum output, at up to 60 frames a second" },
+    ],
+    stack: ["Python", "GLSL", "moderngl", "ffmpeg", "MIDI"],
+  },
+  {
+    slug: "music-video-in-code",
+    title: "A music video in code",
+    short: "An Assamese love song, shot entirely in shaders",
+    field: "Side projects",
+    year: "2026",
+    domain: "Film & music",
+    cover: "shader",
+    tone: "green",
+    summary:
+      "A music video for an Assamese romantic song, শৰতৰ বতাহ (autumn wind), where there is no camera and no footage. Every shot is a GPU shader, graded and cut to the song by a small edit pipeline.",
+    context:
+      "No film crew, no actors and no AI video tools. The question was whether code alone could carry the feeling of a love song.",
+    built: [
+      "Each shot is a GLSL shader with its own colour grade, built from a shared library of light, sky, fabric and particle modules.",
+      "An edit file places the shots on the song with handles, renders them, and assembles the cut, with fast previews while iterating.",
+      "Code cannot do believable faces, so the close-ups were re-staged as silhouettes, backs, hands and fabric. The limit became the style.",
+    ],
+    stack: ["GLSL", "moderngl", "Python", "ffmpeg"],
+    note: "Work in progress.",
+  },
+  {
     slug: "due-diligence-assistant",
     title: "Due diligence assistant",
     short: "A research assistant for investment teams",
     field: "Agents",
-    role: "Tech lead",
     year: "2025",
     domain: "Finance & life science",
     cover: "documents",
     tone: "green",
     summary:
-      "An AI product that reads the material behind an investment, cites where every claim comes from, and hands the deal team the questions worth asking.",
+      "An AI assistant that reads the material behind an investment, shows where every claim comes from, and hands the deal team the questions worth asking.",
     context:
       "Investment teams spend weeks reading filings, papers, data rooms and licensed databases before they can form a view. The work is careful, repetitive, and the deadline never moves.",
     built: [
-      "Took the product from first idea to production and formal business sign-off, working with the investment teams as design partners.",
-      "Built it on the company's internal AI platform on Azure, with retrieval over internal and licensed life-science data.",
-      "Kept every answer traceable to its source, so an investor can check the page a claim came from.",
-      "Delivered AI due diligence directly for a deal team, and wrote a report on how AI is changing SaaS and what that means for a portfolio.",
-    ],
-    outcome: [
-      { figure: "~90%", label: "less time on due diligence (estimated)" },
-      { figure: "~80%", label: "faster time to insight" },
+      "Reads filings, papers and data rooms, and answers with the exact source behind every claim, so an investor can check it in a click.",
+      "Retrieval over internal and licensed life-science data, built on Azure.",
+      "Shaped together with the people who use it, from the first sketch to an everyday tool.",
     ],
     stack: ["Azure AI Foundry", "Azure OpenAI", "AI Search", "RAG", "Python", "TypeScript"],
   },
@@ -54,50 +154,39 @@ export const projects: Project[] = [
     title: "AI platform & MCP skills",
     short: "Secure plumbing between models and company data",
     field: "Platform",
-    role: "Owner",
     year: "2025",
     domain: "Internal platform",
     cover: "sockets",
     tone: "ink",
     summary:
-      "The platform underneath the company's AI products: infrastructure as code on Azure, MCP integrations, and reusable skills that let models reach internal and licensed data safely.",
+      "The platform underneath a set of AI products: infrastructure as code on Azure, MCP integrations, and reusable skills that let models reach internal and licensed data safely.",
     context:
       "Every new AI product needs the same things: identity, secrets, data access, observability, security review. Rebuilding them each time is slow and risky.",
     built: [
-      "Own the Azure platform and its infrastructure as code.",
-      "Introduced MCP-based integrations and reusable AI skills that connect language models securely to internal and licensed data.",
-      "Led the adoption of application-security scanning with Corporate IT, and supported the move to GitHub Enterprise and Linux servers.",
-      "Led the evaluation of 10+ life-science data providers, wrote the business case for the Digital Board, and negotiated a multi-year licence.",
+      "Infrastructure as code on Azure, so each new AI product starts from a secure, repeatable base.",
+      "MCP integrations and reusable skills that connect language models to internal and licensed data, with access controlled in one place.",
     ],
-    outcome: [
-      { figure: "10+", label: "data providers evaluated" },
-      { figure: "1", label: "multi-year data licence negotiated" },
-    ],
-    stack: ["Azure", "Terraform", "Bicep", "MCP", "Container Apps", "AKS", "Entra ID", "Key Vault", "Snyk", "JFrog"],
+    stack: ["Azure", "Terraform", "Bicep", "MCP", "Container Apps", "Entra ID"],
   },
   {
     slug: "identity-graph",
     title: "Identity graph",
     short: "Graph neural networks that find the person behind the devices",
     field: "Machine learning",
-    role: "Lead",
     year: "2023",
     domain: "Advertising",
     cover: "graph",
     tone: "mint",
     summary:
-      "GraphSAGE models on Google Cloud that build user cohorts and resolve which phones, laptops and browsers belong to the same person.",
+      "GraphSAGE models on Google Cloud that build user cohorts and work out which phones, laptops and browsers belong to the same person.",
     context:
       "Advertising data arrives as scattered signals: cookies, devices, page visits. Treating them as strangers wastes budget; linking them well makes targeting better.",
     built: [
-      "Led development of a GraphSAGE model that builds user cohorts, processing 5–10 million data points every week.",
-      "Built identity resolution on graph neural networks to link signals that belong to one person.",
-      "Ran the pipeline with PySpark, PyTorch and Kubernetes on GCP.",
+      "A GraphSAGE model that groups signals into user cohorts, retrained on millions of data points every week.",
+      "Identity resolution on graph neural networks, linking the devices and browsers that belong to one person.",
+      "Pipelines in PySpark and PyTorch, running on Kubernetes on Google Cloud.",
     ],
-    outcome: [
-      { figure: "+25%", label: "client KPIs, through better ad targeting" },
-      { figure: "5–10M", label: "data points processed each week" },
-    ],
+    outcome: [{ figure: "5–10M", label: "data points through the graph each week" }],
     stack: ["PyTorch", "GraphSAGE", "PySpark", "GCP", "Kubernetes", "BigQuery"],
   },
   {
@@ -105,7 +194,6 @@ export const projects: Project[] = [
     title: "Ad copy model",
     short: "A fine-tuned open model that writes and sorts ad copy",
     field: "Machine learning",
-    role: "Senior data scientist",
     year: "2023",
     domain: "Advertising",
     cover: "type",
@@ -115,9 +203,8 @@ export const projects: Project[] = [
     context:
       "Copy needs to stay on brand across thousands of variants, and every page an ad might sit next to needs to be understood first.",
     built: [
-      "Fine-tuned Falcon 7B with LoRA for ad-copy generation and content classification.",
-      "Designed a scalable RAG solution on OpenAI and Gemini that extracts demographics and keywords from web pages.",
-      "Scoped the work with stakeholders and demoed it to clients.",
+      "Fine-tuned Falcon 7B with LoRA to write ad copy and classify content with one model.",
+      "A RAG pipeline on OpenAI and Gemini that pulls demographics and keywords out of web pages.",
     ],
     outcome: [
       { figure: "7B", label: "parameter open model, fine-tuned with LoRA" },
@@ -130,18 +217,16 @@ export const projects: Project[] = [
     title: "Real-time interest prediction",
     short: "Reading browsing behaviour as it happens",
     field: "Machine learning",
-    role: "Senior data scientist",
     year: "2022",
     domain: "Advertising",
     cover: "signal",
     tone: "stone",
     summary:
       "Sentence-transformer models that predict a visitor's interests from browsing behaviour in real time, deployed so they run on either AWS or GCP.",
-    context:
-      "Interests change during a session. A prediction that arrives tomorrow is already stale.",
+    context: "Interests change during a session. A prediction that arrives tomorrow is already stale.",
     built: [
-      "Built real-time interest prediction from browsing behaviour with sentence transformers.",
-      "Deployed it cloud-agnostically on AWS and GCP with Kubernetes and Argo.",
+      "Real-time interest prediction from browsing behaviour with sentence transformers.",
+      "A cloud-agnostic deployment on AWS and GCP with Kubernetes and Argo.",
     ],
     outcome: [
       { figure: "2", label: "clouds, one deployment" },
@@ -154,19 +239,16 @@ export const projects: Project[] = [
     title: "Customer call scoring",
     short: "Sentiment and quality scoring for service teams",
     field: "Machine learning",
-    role: "Data scientist",
     year: "2021",
     domain: "Customer service",
     cover: "waveform",
     tone: "paper",
     summary:
       "Transfer-learned BERT models that score customer-service texts and calls and read their sentiment automatically, in real time.",
-    context:
-      "Quality reviews of calls were manual and sampled. Most conversations were never looked at.",
+    context: "Quality reviews of calls were manual and sampled. Most conversations were never looked at.",
     built: [
-      "Automated real-time scoring and sentiment analysis of customer-service texts and calls with transfer-learned BERT models.",
-      "Deployed the models on AWS.",
-      "Built a Python package so the team could retrain and predict without touching the internals.",
+      "Real-time scoring and sentiment analysis of customer-service texts and calls with transfer-learned BERT models, on AWS.",
+      "A Python package so the team could retrain and predict without touching the internals.",
     ],
     outcome: [
       { figure: "Real-time", label: "scoring of texts and calls" },
@@ -179,7 +261,6 @@ export const projects: Project[] = [
     title: "Protein dynamics & drug targets",
     short: "Molecular simulations in search of places a drug could bind",
     field: "Science",
-    role: "PhD & postdoc",
     year: "2019",
     domain: "Computational biology",
     cover: "helix",
@@ -189,9 +270,9 @@ export const projects: Project[] = [
     context:
       "Static protein structures hide most of what matters. Behaviour lives in motion: which parts flex, open and bind.",
     built: [
-      "Ran computational simulations of complex biomolecules and validated protein structural data.",
-      "Wrote software to extract and preprocess experimental data from public databases.",
-      "Used molecular dynamics and unsupervised learning to find potential drug targets.",
+      "Simulations of complex biomolecules, checked against experimental structural data.",
+      "Software to pull and clean experimental data from public databases.",
+      "Molecular dynamics and unsupervised learning to find potential drug targets.",
     ],
     outcome: [
       { figure: "3", label: "peer-reviewed papers" },
@@ -202,7 +283,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const fields: Field[] = ["Agents", "Machine learning", "Platform", "Science"];
+export const fields: Field[] = ["Side projects", "Agents", "Machine learning", "Platform", "Science"];
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
@@ -243,7 +324,7 @@ export const capabilities = [
 
 export const site = {
   name: "Vikas Dubey",
-  role: "AI engineer & tech lead",
+  role: "Senior engineer & technical leader",
   city: "Copenhagen",
   email: "vikasdubey0127@gmail.com",
   github: "https://github.com/vikasd22",

@@ -110,7 +110,7 @@ function ListView({ projects }: { projects: Project[] }) {
         <span className="col-span-1">No.</span>
         <span className="col-span-6">Project</span>
         <span className="col-span-2">Field</span>
-        <span className="col-span-2">Role</span>
+        <span className="col-span-2">Domain</span>
         <span className="col-span-1 text-right">Year</span>
       </div>
 
@@ -143,7 +143,7 @@ function ListView({ projects }: { projects: Project[] }) {
                   </span>
                 </span>
                 <span className="col-span-10 col-start-3 text-sm text-muted-foreground md:col-span-2 md:col-start-auto">{p.field}</span>
-                <span className="hidden text-sm text-muted-foreground md:col-span-2 md:block">{p.role}</span>
+                <span className="hidden text-sm text-muted-foreground md:col-span-2 md:block">{p.domain}</span>
                 <span className="hidden text-right text-sm tabular-nums md:col-span-1 md:block">{p.year}</span>
               </Link>
             </motion.li>

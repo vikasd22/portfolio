@@ -12,13 +12,13 @@ const host = Host_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL("https://vikas-dubey.com"),
   title: {
-    default: "Vikas Dubey · AI engineer",
+    default: "Vikas Dubey · Senior engineer & technical leader",
     template: "%s · Vikas Dubey",
   },
   description:
-    "Vikas Dubey is an AI engineer and tech lead in Copenhagen. He builds AI products, agents and the platforms they run on. Before that he simulated proteins for a PhD.",
+    "Vikas Dubey is a senior engineer and technical leader in Copenhagen. He builds AI products, agents and the platforms they run on, and makes music and image tools for fun. Before that he simulated proteins for a PhD.",
   openGraph: {
-    title: "Vikas Dubey · AI engineer",
+    title: "Vikas Dubey · Senior engineer & technical leader",
     description: "AI products, agents and the platforms they run on. Copenhagen.",
     url: "https://vikas-dubey.com",
     siteName: "Vikas Dubey",
