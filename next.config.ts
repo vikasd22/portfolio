@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Every page is static, so the site is exported as plain files in out/ and hosted on Netlify.
+  output: "export",
+  trailingSlash: true,
   turbopack: {
     rules: {
       "*.css": {
