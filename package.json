@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postbuild": "cd out && rm -rf vikas-dubey vikas-dubey-skill.zip && mkdir vikas-dubey && cp skill/SKILL.md vikas-dubey/ && zip -qr vikas-dubey-skill.zip vikas-dubey && rm -r vikas-dubey"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

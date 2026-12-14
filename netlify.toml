@@ -2,6 +2,9 @@
   command = "npm run build"
   publish = "out"
 
+[functions]
+  directory = "netlify/functions"
+
 [build.environment]
   NODE_VERSION = "22"
 
@@ -10,3 +13,14 @@
   for = "/_next/static/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# fix-pics was renamed to Still You
+[[redirects]]
+  from = "/work/fix-pics/*"
+  to = "/work/still-you/"
+  status = 301
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"

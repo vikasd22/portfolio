@@ -61,6 +61,25 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         <ProjectCover project={p} className="aspect-[4/3] w-full md:aspect-[16/8]" />
       </Reveal>
 
+      {p.videos && (
+        <section className="gutter mt-6 grid gap-6 md:grid-cols-2">
+          {p.videos.map((v) => (
+            <Reveal key={v.src}>
+              <figure>
+                <video
+                  className="aspect-video w-full bg-ink object-cover"
+                  src={v.src}
+                  poster={v.poster}
+                  playsInline
+                  {...(v.loop ? { autoPlay: true, muted: true, loop: true } : { controls: true, preload: "none" })}
+                />
+                <figcaption className="label mt-3">{v.caption}</figcaption>
+              </figure>
+            </Reveal>
+          ))}
+        </section>
+      )}
+
       <section className="gutter grid gap-10 py-24 md:grid-cols-12 md:py-36">
         <h2 className="label md:col-span-3">Summary</h2>
         <Reveal className="md:col-span-9">

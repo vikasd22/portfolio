@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowRight } from "lucide-react";
 import { capabilities, papers, projects } from "@/content/projects";
+import { AskAi } from "@/components/ask-ai";
 import { Portrait } from "@/components/portrait";
 import { Reveal } from "@/components/reveal";
 import { FitText } from "@/components/fit-text";
@@ -105,6 +106,8 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <AskAi />
     </>
   );
 }

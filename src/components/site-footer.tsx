@@ -17,9 +17,7 @@ export function SiteFooter() {
         <div className="flex items-center gap-5">
           <Portrait className="size-16 shrink-0 rounded-full md:size-24" />
           <h2 className="headline text-[clamp(2.4rem,6.5vw,6.5rem)]">
-            Let&apos;s connect,
-            <br />
-            let&apos;s work together
+            Let&apos;s connect
           </h2>
         </div>
 

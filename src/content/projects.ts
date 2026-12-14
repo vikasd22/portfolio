@@ -31,104 +31,10 @@ export type Project = {
   outcome?: { figure: string; label: string }[];
   stack: string[];
   note?: string;
+  videos?: { src: string; poster: string; caption: string; loop?: boolean }[];
 };
 
 export const projects: Project[] = [
-  {
-    slug: "ai-piano-duet",
-    title: "AI piano duet",
-    short: "A second pair of hands that plays along with you",
-    field: "Side projects",
-    year: "2026",
-    domain: "Music",
-    cover: "duet",
-    tone: "signal",
-    summary:
-      "An accompanist for a real piano. It listens over MIDI, answers your melody or plays a left hand under it, and lights its own notes on an LED strip above the keys. TypeSafe's Jev model decides how it should feel.",
-    context:
-      "Practising alone is quiet. Generative music models improvise, but at the piano you want a partner you can predict: one that follows your key, your tempo and your energy without wandering off.",
-    built: [
-      "Two modes you pick up front. Fugue answers each note a beat later, a diatonic fifth up, timed to your own tempo. Accompany plays an arpeggio, an Alberti bass or block chords on the harmony you are implying.",
-      "Every few notes, Jev judges how energetic the reply should be and which pattern fits the phrase. It returns typed judgments, never notes, so the music itself stays in code.",
-      "Built into the open-source Piano LED Visualizer on a Raspberry Pi. The AI's notes light up in their own colour, and without an API key it still plays, just with fixed dynamics.",
-    ],
-    outcome: [
-      { figure: "2", label: "modes you can predict: Fugue and Accompany" },
-      { figure: "0", label: "notes written by the model. It only judges." },
-    ],
-    stack: ["Python", "MIDI", "TypeSafe Jev", "Raspberry Pi", "LED strip"],
-    note: "Built on a fork of Piano LED Visualizer by onlaj.",
-  },
-  {
-    slug: "fix-pics",
-    title: "fix-pics",
-    short: "Keep the AI's edit, put the real people back",
-    field: "Side projects",
-    year: "2026",
-    domain: "Photography",
-    cover: "photo",
-    tone: "mint",
-    summary:
-      "A photo tool for the age of AI editors. ChatGPT and Gemini are great at fixing light, backgrounds and clutter, but they quietly redraw the people too. fix-pics keeps the edit and puts the real faces back.",
-    context:
-      "After an AI edit, your friends look almost like themselves: a different smile, bigger hair, smoother skin. Almost is the problem.",
-    built: [
-      "Aligns the edit with the original using SIFT features and RANSAC, then fits each person separately, because the AI nudges people on their own.",
-      "Cuts subjects out with BiRefNet and outlines each head with a face and hair parser, so it swaps back face and hair by default, or whole people if you ask.",
-      "Blends along the seam to match the AI's skin tone and light, removes halos, and upscales the AI's smaller image with Real-ESRGAN to match the original's detail.",
-      "Runs locally, as a command-line tool and a small editor where you can paint corrections.",
-    ],
-    outcome: [
-      { figure: "~15 s", label: "for a typical image on an M-series Mac" },
-      { figure: "3", label: "ways to swap: face and hair, face only, or whole people" },
-    ],
-    stack: ["Python", "OpenCV", "BiRefNet", "MediaPipe", "Real-ESRGAN"],
-  },
-  {
-    slug: "keyglow",
-    title: "Keyglow",
-    short: "Any MIDI file into a glowing piano video",
-    field: "Side projects",
-    year: "2026",
-    domain: "Music & video",
-    cover: "keys",
-    tone: "ink",
-    summary:
-      "A GPU renderer and desktop app that turns a MIDI file, or whatever you play on a keyboard, into a piano video: glass note frames, drifting particles, and light that fans over the keys as notes land.",
-    context:
-      "Piano videos with falling notes are how many people learn songs today. Keyglow makes them from any MIDI file, with a look you can tune down to the last particle.",
-    built: [
-      "Wrote the renderer as OpenGL shaders: about 35 frames a second at 1080p on a laptop, and renders up to 4K.",
-      "A style system for keys, notes, particles and the edge line, with a studio UI for live preview, presets and background renders.",
-      "Packaged as a Mac app with its own ffmpeg and plug-and-play MIDI keyboards, plus a command line that scripts and agents can drive.",
-    ],
-    outcome: [
-      { figure: "35 fps", label: "while rendering 1080p on an M1 Pro" },
-      { figure: "4K", label: "maximum output, at up to 60 frames a second" },
-    ],
-    stack: ["Python", "GLSL", "moderngl", "ffmpeg", "MIDI"],
-  },
-  {
-    slug: "music-video-in-code",
-    title: "A music video in code",
-    short: "An Assamese love song, shot entirely in shaders",
-    field: "Side projects",
-    year: "2026",
-    domain: "Film & music",
-    cover: "shader",
-    tone: "green",
-    summary:
-      "A music video for an Assamese romantic song, শৰতৰ বতাহ (autumn wind), where there is no camera and no footage. Every shot is a GPU shader, graded and cut to the song by a small edit pipeline.",
-    context:
-      "No film crew, no actors and no AI video tools. The question was whether code alone could carry the feeling of a love song.",
-    built: [
-      "Each shot is a GLSL shader with its own colour grade, built from a shared library of light, sky, fabric and particle modules.",
-      "An edit file places the shots on the song with handles, renders them, and assembles the cut, with fast previews while iterating.",
-      "Code cannot do believable faces, so the close-ups were re-staged as silhouettes, backs, hands and fabric. The limit became the style.",
-    ],
-    stack: ["GLSL", "moderngl", "Python", "ffmpeg"],
-    note: "Work in progress.",
-  },
   {
     slug: "due-diligence-assistant",
     title: "Due diligence assistant",
@@ -280,10 +186,109 @@ export const projects: Project[] = [
     ],
     stack: ["Molecular dynamics", "Unsupervised learning", "Python", "HPC", "Linux"],
     note: "Published in PLOS Computational Biology, eLife and The Journal of Physical Chemistry B.",
+  },  {
+    slug: "ai-piano-duet",
+    title: "AI piano duet",
+    short: "A second pair of hands that plays along with you",
+    field: "Side projects",
+    year: "2026",
+    domain: "Music",
+    cover: "duet",
+    tone: "signal",
+    summary:
+      "An accompanist for a real piano. It listens over MIDI, answers your melody or plays a left hand under it, and lights its own notes on an LED strip above the keys. TypeSafe's Jev model decides how it should feel.",
+    context:
+      "Practising alone is quiet. Generative music models improvise, but at the piano you want a partner you can predict: one that follows your key, your tempo and your energy without wandering off.",
+    built: [
+      "Two modes you pick up front. Fugue answers each note a beat later, a diatonic fifth up, timed to your own tempo. Accompany plays an arpeggio, an Alberti bass or block chords on the harmony you are implying.",
+      "Every few notes, Jev judges how energetic the reply should be and which pattern fits the phrase. It returns typed judgments, never notes, so the music itself stays in code.",
+      "Built into the open-source Piano LED Visualizer on a Raspberry Pi. The AI's notes light up in their own colour, and without an API key it still plays, just with fixed dynamics.",
+    ],
+    outcome: [
+      { figure: "2", label: "modes you can predict: Fugue and Accompany" },
+      { figure: "0", label: "notes written by the model. It only judges." },
+    ],
+    stack: ["Python", "MIDI", "TypeSafe Jev", "Raspberry Pi", "LED strip"],
+    note: "Built on a fork of Piano LED Visualizer by onlaj.",
+  },
+  {
+    slug: "still-you",
+    title: "Still You",
+    short: "Keep the AI's edit, put the real people back",
+    field: "Side projects",
+    year: "2026",
+    domain: "Photography",
+    cover: "photo",
+    tone: "mint",
+    summary:
+      "A photo tool for the age of AI editors. ChatGPT and Gemini are great at fixing light, backgrounds and clutter, but they quietly redraw the people too. Still You keeps the edit and puts the real faces back.",
+    context:
+      "After an AI edit, your friends look almost like themselves: a different smile, bigger hair, smoother skin. Almost is the problem.",
+    built: [
+      "Aligns the edit with the original using SIFT features and RANSAC, then fits each person separately, because the AI nudges people on their own.",
+      "Cuts subjects out with BiRefNet and outlines each head with a face and hair parser, so it swaps back face and hair by default, or whole people if you ask.",
+      "Blends along the seam to match the AI's skin tone and light, removes halos, and upscales the AI's smaller image with Real-ESRGAN to match the original's detail.",
+      "Runs locally, as a command-line tool and a small editor where you can paint corrections.",
+    ],
+    outcome: [
+      { figure: "~15 s", label: "for a typical image on an M-series Mac" },
+      { figure: "3", label: "ways to swap: face and hair, face only, or whole people" },
+    ],
+    stack: ["Python", "OpenCV", "BiRefNet", "MediaPipe", "Real-ESRGAN"],
+    note: "The code lives in a repo called fix-pics.",
+  },
+  {
+    slug: "keyglow",
+    title: "Keyglow",
+    short: "Any MIDI file into a glowing piano video",
+    field: "Side projects",
+    year: "2026",
+    domain: "Music & video",
+    cover: "keys",
+    tone: "ink",
+    summary:
+      "A GPU renderer and desktop app that turns a MIDI file, or whatever you play on a keyboard, into a piano video: glass note frames, drifting particles, and light that fans over the keys as notes land.",
+    context:
+      "Piano videos with falling notes are how many people learn songs today. Keyglow makes them from any MIDI file, with a look you can tune down to the last particle.",
+    built: [
+      "Wrote the renderer as OpenGL shaders: about 35 frames a second at 1080p on a laptop, and renders up to 4K.",
+      "A style system for keys, notes, particles and the edge line, with a studio UI for live preview, presets and background renders.",
+      "Packaged as a Mac app with its own ffmpeg and plug-and-play MIDI keyboards, plus a command line that scripts and agents can drive.",
+    ],
+    outcome: [
+      { figure: "35 fps", label: "while rendering 1080p on an M1 Pro" },
+      { figure: "4K", label: "maximum output, at up to 60 frames a second" },
+    ],
+    stack: ["Python", "GLSL", "moderngl", "ffmpeg", "MIDI"],
+    videos: [
+      { src: "/media/keyglow-styles.mp4", poster: "/media/keyglow-styles.jpg", caption: "Four styles: crystal, gold, sunset, spectrum", loop: true },
+      { src: "/media/keyglow-demo.mp4", poster: "/media/keyglow-demo.jpg", caption: "A full render in the fire style, with sound" },
+    ],
+  },
+  {
+    slug: "music-video-in-code",
+    title: "A music video in code",
+    short: "An Assamese love song, shot entirely in shaders",
+    field: "Side projects",
+    year: "2026",
+    domain: "Film & music",
+    cover: "shader",
+    tone: "green",
+    summary:
+      "A music video for an Assamese romantic song, শৰতৰ বতাহ (autumn wind), where there is no camera and no footage. Every shot is a GPU shader, graded and cut to the song by a small edit pipeline.",
+    context:
+      "No film crew, no actors and no AI video tools. The question was whether code alone could carry the feeling of a love song.",
+    built: [
+      "Each shot is a GLSL shader with its own colour grade, built from a shared library of light, sky, fabric and particle modules.",
+      "An edit file places the shots on the song with handles, renders them, and assembles the cut, with fast previews while iterating.",
+      "Code cannot do believable faces, so the close-ups were re-staged as silhouettes, backs, hands and fabric. The limit became the style.",
+    ],
+    stack: ["GLSL", "moderngl", "Python", "ffmpeg"],
+    note: "Work in progress.",
   },
 ];
 
-export const fields: Field[] = ["Side projects", "Agents", "Machine learning", "Platform", "Science"];
+export const fields: Field[] = ["Agents", "Machine learning", "Platform", "Science", "Side projects"];
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
@@ -313,6 +318,17 @@ export const papers = [
     year: "2017",
     authors: "Dubey, Prasanna, Sengupta",
   },
+];
+
+export const background = [
+  ["2017–2020", "PhD, Computational & Mathematical Biology", "University of Southern Denmark"],
+  ["2011–2016", "Integrated BS-MS in Science", "IISER Pune, India"],
+];
+
+export const languages = [
+  ["English", "Fluent"],
+  ["Danish", "Intermediate"],
+  ["Hindi", "Native"],
 ];
 
 export const capabilities = [

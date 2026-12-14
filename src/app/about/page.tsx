@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { capabilities, papers } from "@/content/projects";
+import { background, capabilities, languages, papers } from "@/content/projects";
 import { Portrait } from "@/components/portrait";
 import { LineReveal, Reveal } from "@/components/reveal";
 
@@ -9,17 +9,6 @@ export const metadata: Metadata = {
   title: "About",
   description: "Vikas Dubey: senior engineer and technical leader in Copenhagen, with a PhD in computational biology.",
 };
-
-const background = [
-  ["2017–2020", "PhD, Computational & Mathematical Biology", "University of Southern Denmark"],
-  ["2011–2016", "Integrated BS-MS in Science", "IISER Pune, India"],
-];
-
-const languages = [
-  ["English", "Fluent"],
-  ["Danish", "Intermediate"],
-  ["Hindi", "Native"],
-];
 
 export default function AboutPage() {
   return (
