@@ -1,4 +1,4 @@
-import { background, capabilities, languages, papers, projects, site, type Project } from "@/content/projects";
+import { background, capabilities, languages, papers, projects, site, writing, type Project } from "@/content/projects";
 
 /*
  * One machine-readable profile, built from the same content as the site.
@@ -59,6 +59,9 @@ export function profileMarkdown() {
     "## Languages",
     `- ${languages.map(([l, level]) => `${l} (${level.toLowerCase()})`).join(", ")}`,
     "",
+    "## Writing",
+    ...writing.map((w) => `- "${w.title}" (${w.venue}, ${w.year}): ${w.summary} ${w.href}`),
+    "",
     "## Papers",
     ...papers.map((p) => `- ${p.authors}. "${p.title}". ${p.venue}, ${p.year}.`),
     "",
@@ -81,6 +84,7 @@ export function profileData() {
     skills: capabilities,
     education: background.map(([years, what, where]) => ({ years, what, where })),
     languages: languages.map(([language, level]) => ({ language, level })),
+    writing,
     papers,
     projects: projects.map((p) => ({ ...p, url: `${ORIGIN}/work/${p.slug}/`, markdown: projectMarkdown(p) })),
   };

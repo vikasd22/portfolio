@@ -350,6 +350,17 @@ export function nextProject(slug: string) {
   return projects[(i + 1) % projects.length];
 }
 
+export const writing = [
+  {
+    title: "How agentic AI solutions are reshaping the SaaS market",
+    venue: "LinkedIn",
+    year: "2026",
+    href: "https://www.linkedin.com/feed/update/urn:li:activity:7433072660185624576/",
+    summary:
+      "On the \"SaaSpocalypse\": why AI agents put thin, single-purpose apps at risk while platforms with proprietary data and embedded workflows adapt, and the question investors should ask instead.",
+  },
+];
+
 export const papers = [
   {
     title: "Cholesterol binding to the sterol-sensing region of the Niemann Pick C1 protein confines dynamics of its N-terminal domain",
@@ -431,6 +442,6 @@ export const site = {
   city: "Copenhagen",
   email: "vikasdubey0127@gmail.com",
   github: "https://github.com/Vikasdubey0551",
-  linkedin: "", // add the full URL to show it
+  linkedin: "https://www.linkedin.com/in/vikas-dubey-701026139/",
   scholar: "", // add the Google Scholar URL to show it
 };

@@ -36,7 +36,7 @@ function tools(p) {
     {
       name: "about_vikas",
       title: "About Vikas Dubey",
-      description: "Who Vikas Dubey is: role, location, bio, skills, education, languages, papers, contact details, and a list of his projects.",
+      description: "Who Vikas Dubey is: role, location, bio, skills, education, languages, writing, papers, contact details, and a list of his projects.",
       inputSchema: { type: "object", properties: {} },
       annotations: readOnly,
     },
@@ -90,6 +90,9 @@ function callTool(p, name, args = {}) {
         ...p.education.map((e) => `- ${e.years}: ${e.what}, ${e.where}`),
         "",
         `Languages: ${p.languages.map((l) => `${l.language} (${l.level.toLowerCase()})`).join(", ")}`,
+        "",
+        "Writing:",
+        ...(p.writing || []).map((w) => `- "${w.title}" (${w.venue}, ${w.year}): ${w.summary} ${w.href}`),
         "",
         "Papers:",
         ...p.papers.map((x) => `- ${x.authors}. "${x.title}". ${x.venue}, ${x.year}.`),

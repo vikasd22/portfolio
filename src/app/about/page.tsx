@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { background, capabilities, languages, papers } from "@/content/projects";
+import { background, capabilities, languages, papers, writing } from "@/content/projects";
 import { Portrait } from "@/components/portrait";
 import { LineReveal, Reveal } from "@/components/reveal";
 
@@ -78,6 +78,22 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="gutter mt-20 grid gap-12 md:grid-cols-12">
+        <h2 className="label md:col-span-3">Writing</h2>
+        <ul className="md:col-span-9">
+          {writing.map((w) => (
+            <li key={w.title} className="border-b py-5 first:pt-0">
+              <a href={w.href} target="_blank" rel="noopener noreferrer" className="text-lg leading-snug">
+                <span className="link-u">{w.title}</span> ↗
+              </a>
+              <p className="mt-2 text-sm text-muted-foreground">
+                {w.venue}, {w.year}
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="gutter mt-20 grid gap-12 md:grid-cols-12">
