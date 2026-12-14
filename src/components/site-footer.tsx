@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { site } from "@/content/projects";
+import { AiLinks } from "@/components/ai-links";
 import { LocalTime } from "@/components/local-time";
 import { Magnetic } from "@/components/magnetic";
 import { Portrait } from "@/components/portrait";
@@ -55,7 +56,7 @@ export function SiteFooter() {
           ))}
         </div>
 
-        <div className="mt-24 grid gap-8 border-t border-paper/15 pt-6 text-sm sm:grid-cols-3">
+        <div className="mt-24 grid gap-8 border-t border-paper/15 pt-6 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="label !text-paper/50">Version</p>
             <p className="mt-3">2026 edition</p>
@@ -66,9 +67,13 @@ export function SiteFooter() {
               <LocalTime className="tabular-nums" /> Copenhagen
             </p>
           </div>
-          <div className="sm:text-right">
+          <div>
+            <p className="label !text-paper/50">For your AI</p>
+            <AiLinks />
+          </div>
+          <div className="lg:text-right">
             <p className="label !text-paper/50">Elsewhere</p>
-            <ul className="mt-3 flex flex-wrap gap-5 sm:justify-end">
+            <ul className="mt-3 flex flex-wrap gap-5 lg:justify-end">
               {socials.map((s) => (
                 <li key={s.label}>
                   <a href={s.href} target="_blank" rel="noopener noreferrer" className="link-u inline-flex items-center gap-1">

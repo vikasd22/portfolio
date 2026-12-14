@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDownRight, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { papers, projects } from "@/content/projects";
 import { AskAi } from "@/components/ask-ai";
 import { Capabilities } from "@/components/capabilities";
@@ -12,23 +12,23 @@ import { LocalTime } from "@/components/local-time";
 export default function Home() {
   return (
     <>
-      {/* hero: portrait, two notes, and the name set across the full width */}
+      {/* hero: portrait on the left, a few quiet notes, and the name set across the full width */}
       <section className="gutter relative flex min-h-[calc(100svh-4rem)] flex-col justify-end overflow-hidden pb-6 pt-8">
-        {/* in flow on phones and tablets, pinned behind the name on laptops and up */}
-        <div className="pointer-events-none flex justify-center lg:absolute lg:inset-x-0 lg:bottom-[10.5vw]">
+        {/* in flow on phones and tablets, pinned to the left edge behind the name on laptops and up */}
+        <div className="pointer-events-none lg:absolute lg:bottom-[10.5vw] lg:left-[clamp(1.25rem,4vw,3.5rem)]">
           <Portrait priority className="aspect-[4/5] w-[min(72vw,24rem)] lg:w-[min(27vw,28rem)]" />
         </div>
 
-        <div className="relative z-10 mb-[3vw] mt-8 grid grid-cols-2 items-end gap-6 text-sm md:text-base lg:mt-0">
-          <Reveal delay={0.5}>
-            <ArrowDownRight className="mb-5 size-5" />
-            <p className="max-w-[16rem]">
+        <div className="relative z-10 mb-[3vw] mt-8 grid grid-cols-2 items-end gap-6 text-sm md:text-base lg:mt-0 lg:grid-cols-12">
+          <Reveal delay={0.5} className="lg:col-span-4 lg:col-start-6">
+            <p className="max-w-[18rem]">
               Senior AI engineer &amp; technical leader.
               <br />
               Models, agents, and the platforms they run on.
             </p>
+            <AskAi className="mt-5" />
           </Reveal>
-          <Reveal delay={0.6} className="justify-self-end text-right">
+          <Reveal delay={0.6} className="justify-self-end text-right lg:col-span-3 lg:col-start-10">
             <p className="text-muted-foreground">Based in</p>
             <p>
               Copenhagen, <LocalTime className="tabular-nums" />
@@ -39,9 +39,6 @@ export default function Home() {
         <h1 className="display relative z-10 text-paper mix-blend-difference">
           <FitText>Vikas Dubey</FitText>
         </h1>
-
-        {/* under the name on phones and tablets; the hero's top-right corner on laptops and up. In flow, so it never overlaps. */}
-        <AskAi className="order-last mt-12 lg:order-first lg:mb-auto lg:mt-6 lg:w-[clamp(19.5rem,24vw,21rem)] lg:self-end lg:text-right" />
       </section>
 
       {/* statement */}
