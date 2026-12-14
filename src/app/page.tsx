@@ -40,8 +40,8 @@ export default function Home() {
           <FitText>Vikas Dubey</FitText>
         </h1>
 
-        {/* under the name on phones; in the empty space left of the portrait on laptops and up */}
-        <AskAi className="mt-12 lg:absolute lg:left-[clamp(1.25rem,4vw,3.5rem)] lg:top-[clamp(2.5rem,8vh,6rem)] lg:mt-0 lg:w-[min(30vw,26rem)]" />
+        {/* under the name on phones and tablets; the hero's top-right corner on laptops and up. In flow, so it never overlaps. */}
+        <AskAi className="order-last mt-12 lg:order-first lg:mb-auto lg:mt-6 lg:w-[clamp(19.5rem,24vw,21rem)] lg:self-end lg:text-right" />
       </section>
 
       {/* statement */}

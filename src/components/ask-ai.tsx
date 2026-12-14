@@ -34,23 +34,25 @@ export function AskAi({ className }: { className?: string }) {
   return (
     <Reveal delay={0.7} className={cn("relative z-20", className)}>
       <div id="ask-ai" className="scroll-mt-24">
-        <p className="label flex items-center gap-2">
+        <p className="label flex items-center gap-2 lg:justify-end">
           <span className="relative flex size-2">
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-signal opacity-60 motion-reduce:hidden" />
             <span className="relative inline-flex size-2 rounded-full bg-signal" />
           </span>
           Ask an AI about me
         </p>
-        <p className="headline mt-4 max-w-[17ch] text-[clamp(1.6rem,2.4vw,2.4rem)]">Skip the scrolling. Ask Claude or ChatGPT about my work.</p>
+        <p className="headline mt-3 max-w-[19ch] text-[clamp(1.35rem,4vw,1.6rem)] lg:ml-auto lg:text-[clamp(1.1rem,1.45vw,1.5rem)]">
+          Skip the scrolling. Ask Claude or ChatGPT about my work.
+        </p>
 
-        <div className="mt-6 flex flex-wrap gap-2.5">
+        <div className="mt-5 flex flex-wrap gap-2 lg:justify-end">
           {asks.map((a) => (
             <a
               key={a.name}
               href={a.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm text-paper transition-colors duration-300 hover:bg-green"
+              className="group inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm text-paper transition-colors duration-300 hover:bg-green"
             >
               {a.name}
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -58,11 +60,11 @@ export function AskAi({ className }: { className?: string }) {
           ))}
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <div className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-2 text-sm text-muted-foreground lg:justify-end">
           <button
             type="button"
             onClick={copy}
-            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
+            className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-foreground transition-colors hover:border-ink hover:bg-ink hover:text-paper"
             aria-label={`Copy the MCP server address, ${MCP_URL}`}
             title="Add as a custom connector in Claude, or in ChatGPT's developer mode"
           >
