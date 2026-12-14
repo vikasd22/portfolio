@@ -24,3 +24,9 @@
   for = "/llms.txt"
   [headers.values]
     Access-Control-Allow-Origin = "*"
+
+# the MCP write-up became a highlight on the home page
+[[redirects]]
+  from = "/work/portfolio-mcp/*"
+  to = "/#ask-ai"
+  status = 301

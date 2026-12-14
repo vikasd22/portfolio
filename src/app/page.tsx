@@ -14,12 +14,12 @@ export default function Home() {
     <>
       {/* hero: portrait, two notes, and the name set across the full width */}
       <section className="gutter relative flex min-h-[calc(100svh-4rem)] flex-col justify-end overflow-hidden pb-6 pt-8">
-        {/* in flow on phones, pinned behind the name on larger screens */}
-        <div className="pointer-events-none flex justify-center md:absolute md:inset-x-0 md:bottom-[10.5vw]">
-          <Portrait priority className="aspect-[4/5] w-[min(72vw,24rem)] md:w-[min(27vw,28rem)]" />
+        {/* in flow on phones and tablets, pinned behind the name on laptops and up */}
+        <div className="pointer-events-none flex justify-center lg:absolute lg:inset-x-0 lg:bottom-[10.5vw]">
+          <Portrait priority className="aspect-[4/5] w-[min(72vw,24rem)] lg:w-[min(27vw,28rem)]" />
         </div>
 
-        <div className="relative z-10 mb-[3vw] mt-8 grid grid-cols-2 items-end gap-6 text-sm md:mt-0 md:text-base">
+        <div className="relative z-10 mb-[3vw] mt-8 grid grid-cols-2 items-end gap-6 text-sm md:text-base lg:mt-0">
           <Reveal delay={0.5}>
             <ArrowDownRight className="mb-5 size-5" />
             <p className="max-w-[16rem]">
@@ -39,6 +39,9 @@ export default function Home() {
         <h1 className="display relative z-10 text-paper mix-blend-difference">
           <FitText>Vikas Dubey</FitText>
         </h1>
+
+        {/* under the name on phones; in the empty space left of the portrait on laptops and up */}
+        <AskAi className="mt-12 lg:absolute lg:left-[clamp(1.25rem,4vw,3.5rem)] lg:top-[clamp(2.5rem,8vh,6rem)] lg:mt-0 lg:w-[min(30vw,26rem)]" />
       </section>
 
       {/* statement */}
@@ -91,7 +94,6 @@ export default function Home() {
         </div>
       </section>
 
-      <AskAi />
     </>
   );
 }

@@ -8,7 +8,6 @@ export type CoverKind =
   | "photo"
   | "keys"
   | "shader"
-  | "chat"
   | "terminal"
   | "documents"
   | "sockets"
@@ -38,34 +37,6 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  {
-    slug: "portfolio-mcp",
-    title: "A portfolio agents can read",
-    short: "This site as an MCP server, a Claude skill and llms.txt",
-    field: "Agents",
-    year: "2026",
-    domain: "Personal site",
-    cover: "chat",
-    tone: "paper",
-    summary:
-      "This website doubles as a data source for AI. Add vikas-dubey.com/mcp to Claude or ChatGPT and it looks up my projects and skills by itself. The same content ships as a Claude skill and as plain text.",
-    context:
-      "More and more people ask an assistant before they read a page. A portfolio should answer them too, and say only what is true.",
-    built: [
-      "A read-only MCP server on a Netlify Function, speaking the Streamable HTTP transport, with four tools: an overview, a project list, full write-ups, and how to request my CV.",
-      "One content file feeds everything: the pages, /llms.txt, a downloadable Claude skill and the MCP server, so they never drift apart.",
-      "Ask Claude and Ask ChatGPT buttons that open a chat already pointed at the profile.",
-    ],
-    outcome: [
-      { figure: "4", label: "tools, all read-only" },
-      { figure: "1", label: "source of truth for pages, skill and server" },
-    ],
-    stack: ["MCP", "Netlify Functions", "Next.js", "TypeScript", "Claude skills"],
-    links: [
-      { label: "Try it", href: "/#ask-ai" },
-      { label: "Code on GitHub", href: "https://github.com/vikasd22/portfolio" },
-    ],
-  },
   {
     slug: "keyglow-for-agents",
     title: "Keyglow, driven by agents",
