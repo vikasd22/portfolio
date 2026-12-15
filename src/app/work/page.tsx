@@ -4,8 +4,9 @@ import { LineReveal } from "@/components/reveal";
 import { WorkIndex } from "@/components/work-index";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Work: AI, agents and ML projects",
   description: "Projects by Vikas Dubey: AI agents, machine learning, platforms and computational biology.",
+  alternates: { canonical: "/work/" },
 };
 
 export default function WorkPage() {

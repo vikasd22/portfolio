@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { papers, projects, writing } from "@/content/projects";
 import { AskAi } from "@/components/ask-ai";
 import { Capabilities } from "@/components/capabilities";
@@ -72,13 +72,13 @@ export default function Home() {
       <Capabilities />
 
       {/* writing and research */}
-      <section className="gutter border-t py-24 md:py-32">
+      <section id="writing" className="gutter scroll-mt-20 border-t py-24 md:py-32">
         <div className="grid gap-12 md:grid-cols-12">
           <h2 className="label md:col-span-3">Writing</h2>
           <ul className="md:col-span-9">
             {writing.map((w) => (
               <li key={w.title} className="border-b [&:not(:first-child)>a]:pt-6">
-                <a href={w.href} target="_blank" rel="noopener noreferrer" className="group grid grid-cols-12 gap-4 pb-6">
+                <Link href={`/writing/${w.slug}/`} className="group grid grid-cols-12 gap-4 pb-6">
                   <span className="col-span-2 text-sm tabular-nums md:col-span-1">{w.year}</span>
                   <div className="col-span-10 md:col-span-8">
                     <p className="text-lg leading-snug">
@@ -87,10 +87,10 @@ export default function Home() {
                     <p className="mt-2 max-w-[40rem] text-sm text-muted-foreground">{w.summary}</p>
                   </div>
                   <span className="col-span-10 col-start-3 inline-flex items-start gap-1 text-sm md:col-span-3 md:col-start-auto md:justify-end">
-                    {w.venue}
-                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    Read
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

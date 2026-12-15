@@ -14,7 +14,12 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return {};
-  return { title: p.title, description: p.summary };
+  return {
+    title: p.title,
+    description: `${p.summary} A ${p.field.toLowerCase()} project by Vikas Dubey, AI engineer in Copenhagen.`,
+    alternates: { canonical: `/work/${p.slug}/` },
+    openGraph: { title: `${p.title} · Vikas Dubey`, description: p.short, url: `/work/${p.slug}/`, type: "article" },
+  };
 }
 
 export default async function ProjectPage({ params }: PageProps<"/work/[slug]">) {

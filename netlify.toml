@@ -36,3 +36,10 @@
   from = "/work/ai-piano-duet/*"
   to = "/work/piano-led-visualizer/"
   status = 301
+
+# the generated share card has no file extension
+[[headers]]
+  for = "/opengraph-image"
+  [headers.values]
+    Content-Type = "image/png"
+    Cache-Control = "public, max-age=86400"

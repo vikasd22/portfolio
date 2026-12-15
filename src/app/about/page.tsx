@@ -6,8 +6,10 @@ import { Portrait } from "@/components/portrait";
 import { LineReveal, Reveal } from "@/components/reveal";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "Vikas Dubey: senior AI engineer and technical leader in Copenhagen, with a PhD in computational biology.",
+  title: { absolute: "About Vikas Dubey · AI engineer in Copenhagen" },
+  description:
+    "About Vikas Dubey, PhD: senior AI engineer and technical leader in Copenhagen, Denmark. From simulating proteins at the University of Southern Denmark to building AI products, agents and platforms.",
+  alternates: { canonical: "/about/" },
 };
 
 export default function AboutPage() {
@@ -85,9 +87,9 @@ export default function AboutPage() {
         <ul className="md:col-span-9">
           {writing.map((w) => (
             <li key={w.title} className="border-b py-5 first:pt-0">
-              <a href={w.href} target="_blank" rel="noopener noreferrer" className="text-lg leading-snug">
-                <span className="link-u">{w.title}</span> ↗
-              </a>
+              <Link href={`/writing/${w.slug}/`} className="text-lg leading-snug">
+                <span className="link-u">{w.title}</span>
+              </Link>
               <p className="mt-2 text-sm text-muted-foreground">
                 {w.venue}, {w.year}
               </p>

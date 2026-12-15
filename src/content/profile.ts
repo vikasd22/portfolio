@@ -60,7 +60,7 @@ export function profileMarkdown() {
     `- ${languages.map(([l, level]) => `${l} (${level.toLowerCase()})`).join(", ")}`,
     "",
     "## Writing",
-    ...writing.map((w) => `- "${w.title}" (${w.venue}, ${w.year}): ${w.summary} ${w.href}`),
+    ...writing.map((w) => `- "${w.title}" (${w.year}): ${w.summary} ${ORIGIN}/writing/${w.slug}/`),
     "",
     "## Papers",
     ...papers.map((p) => `- ${p.authors}. "${p.title}". ${p.venue}, ${p.year}.`),

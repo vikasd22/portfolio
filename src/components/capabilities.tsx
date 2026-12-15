@@ -19,7 +19,7 @@ export function Capabilities() {
         </p>
       </div>
 
-      {/* decorative: the same words are listed, readable, below */}
+      {/* decorative: drawn with CSS so the words aren't repeated in the page text; they are listed, readable, below */}
       <div aria-hidden className="marquee-wrap mt-12 space-y-2 overflow-hidden md:mt-16">
         {bands.map((band, b) => (
           <div key={b} className={cn("marquee flex w-max", b === 1 && "marquee-reverse")}>
@@ -28,13 +28,12 @@ export function Capabilities() {
                 {band.map((item, i) => (
                   <span key={i} className="flex items-center">
                     <span
+                      data-word={item}
                       className={cn(
-                        "display whitespace-nowrap px-5 text-[clamp(2.2rem,5.5vw,5.5rem)]",
+                        "display whitespace-nowrap px-5 text-[clamp(2.2rem,5.5vw,5.5rem)] before:content-[attr(data-word)]",
                         (i + b) % 3 === 1 && "text-transparent [-webkit-text-stroke:1.5px_var(--ink)]",
                       )}
-                    >
-                      {item}
-                    </span>
+                    />
                     <span className={cn("size-3 shrink-0 rounded-full md:size-4", i % 4 === 0 ? "bg-signal" : "bg-green")} />
                   </span>
                 ))}

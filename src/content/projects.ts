@@ -352,14 +352,26 @@ export function nextProject(slug: string) {
 
 export const writing = [
   {
+    slug: "agentic-ai-and-the-saas-market",
     title: "How agentic AI solutions are reshaping the SaaS market",
     venue: "LinkedIn",
     year: "2026",
     href: "https://www.linkedin.com/feed/update/urn:li:activity:7433072660185624576/",
+    body: [
+      "A short take on what's being called the \"SaaSpocalypse\": the growing fear that AI agents will replace traditional SaaS businesses.",
+      "Claude Cowork and its plugins wiped nearly $300 billion off software stocks in a day. The market has decided: AI agents will eat SaaS. But here's what the headline misses. This is selective pressure, not extinction.",
+      "Small single-purpose apps and thin AI wrappers? Genuinely at risk. But enterprise platforms sitting on proprietary data, compliance infrastructure and deeply embedded workflows? They're adapting, not disappearing.",
+      "The right question for investors isn't whether AI will disrupt software. It will. The question is: what would still compel a customer to pay if an AI agent could do the same thing?",
+      "I have been looking closely at what this shift means, both for how we evaluate external software exposure and for how organisations should build internal capabilities in an AI-first landscape.",
+    ],
     summary:
       "On the \"SaaSpocalypse\": why AI agents put thin, single-purpose apps at risk while platforms with proprietary data and embedded workflows adapt, and the question investors should ask instead.",
   },
 ];
+
+export function getWriting(slug: string) {
+  return writing.find((w) => w.slug === slug);
+}
 
 export const papers = [
   {
